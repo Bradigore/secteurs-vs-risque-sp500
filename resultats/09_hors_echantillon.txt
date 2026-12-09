@@ -1,0 +1,196 @@
+[1] 751 483
+Rendements journaliers : période 1 (2023-2024) = 501 ; période 2 (2025) = 250 
+Rendements hebdomadaires en période 1 : 104 
+
+--- Variables actives sur 2023-2024 : résumé ----
+[1] 483   6
+      beta            vol_idio       perte_max        sens_taux       
+ Min.   :-0.1047   Min.   :11.65   Min.   : 8.562   Min.   :-13.1625  
+ 1st Qu.: 0.5537   1st Qu.:19.21   1st Qu.:18.890   1st Qu.: -2.2958  
+ Median : 0.8480   Median :22.87   Median :25.323   Median :  0.3305  
+ Mean   : 0.8881   Mean   :24.91   Mean   :27.776   Mean   :  0.3129  
+ 3rd Qu.: 1.1371   3rd Qu.:28.17   3rd Qu.:33.695   3rd Qu.:  3.1210  
+ Max.   : 3.0476   Max.   :94.27   Max.   :84.841   Max.   : 12.8955  
+  sens_petrole         sens_dollar      
+ Min.   :-0.5750432   Min.   :-2.29260  
+ 1st Qu.:-0.0664780   1st Qu.:-0.66381  
+ Median :-0.0008253   Median :-0.33374  
+ Mean   : 0.0182647   Mean   :-0.31852  
+ 3rd Qu.: 0.0755664   3rd Qu.: 0.01223  
+ Max.   : 0.8252752   Max.   : 3.57550  
+
+Corrélation de chaque variable (2023-2024) avec sa valeur sur 2023-2025 :
+        beta     vol_idio    perte_max    sens_taux sens_petrole  sens_dollar 
+        0.96         0.96         0.77         0.79         0.93         0.69 
+
+--- CAH sur 2023-2024 : hauteurs des 10 dernières fusions ----
+ [1] 35.58 21.83 20.21 18.58 16.05 14.84 13.69 12.61 11.86 10.18
+Sauts :
+[1] 13.75  1.62  1.63  2.53  1.22  1.15  1.08  0.74  1.68
+  k R2_CAH  gain
+  1  0.000    NA
+  2  0.219 0.219
+  3  0.301 0.082
+  4  0.372 0.071
+  5  0.432 0.060
+  6  0.476 0.045
+  7  0.514 0.038
+  8  0.547 0.032
+  9  0.574 0.027
+ 10  0.598 0.024
+Nombre de classes retenu par la règle : 5 
+R^2 après consolidation k-means : 0.485 
+
+--- Classes 2023-2024 (colonnes) contre classes 2023-2025 (lignes) ----
+                     p1
+complete                1   2   3   4   5 Sum
+  Calmes                0  36 141   0   0 177
+  Chahutées            54  13  30   0   1  98
+  Pétrolières           1   2   0   0  18  21
+  Suiveuses du marché  23 109   6   3   0 141
+  Très risquées        17   5   1  22   1  46
+  Sum                  95 165 178  25  20 483
+V de Cramér entre les deux partitions : 0.684 
+Nom donné à chaque classe 2023-2024 (classe 2023-2025 majoritaire) :
+                    1                     2                     3 
+          "Chahutées" "Suiveuses du marché"              "Calmes" 
+                    4                     5 
+      "Très risquées"         "Pétrolières" 
+Actions dans la classe 2023-2025 correspondant au nom de leur classe 2023-2024 : 71.2 %
+Moyennes des variables actives (2023-2024) par classe :
+ classe beta vol_idio perte_max sens_taux sens_petrole sens_dollar effectif
+      1 1.10    32.70     42.96      2.12         0.03       -0.96       95
+      2 1.02    22.24     22.53      2.66        -0.02       -0.23      165
+      3 0.53    20.10     22.46     -2.91        -0.01       -0.24      178
+      4 1.91    44.78     39.26      1.00         0.03        0.76       25
+      5 0.71    27.92     31.85      0.16         0.53       -0.05       20
+
+V de Cramér classes 2023-2024 x secteur : 0.54 (classes 2023-2025 x secteur : 0.574 )
+
+--- HORS ÉCHANTILLON : classes 2023-2024, corrélations 2025 ----
+                            paires  brut residus
+Même secteur et même classe   5350 0.467   0.271
+Même secteur, autre classe    7433 0.358   0.134
+Même classe, autre secteur   28888 0.337   0.150
+Ni l'un ni l'autre           74732 0.253   0.050
+Résidus : même secteur = 0.191 ; même classe, autre secteur = 0.15 ; ni l'un ni l'autre = 0.05 
+Détail par classe (même classe, autre secteur) : moyenne et nombre de paires
+               1         2         3      4      5
+moyenne    0.091     0.081     0.223   0.07  0.146
+paires  3866.000 10942.000 13857.000 169.00 54.000
+Détail par secteur (même secteur, autre classe) : moyenne et nombre de paires
+                              moyenne paires
+Immobilier                      0.311    153
+Énergie                         0.210     72
+Finance                         0.198   1823
+Consommation de base            0.197    223
+Matériaux                       0.194    209
+Santé                           0.187    926
+Consommation discrétionnaire    0.134    752
+Industrie                       0.101   1509
+Services de communication       0.079     95
+Technologies de l'information   0.038   1587
+Services aux collectivités     -0.085     84
+Moyennes NON pondérées par le nombre de paires (chaque classe ou secteur compte pour un) :
+  même classe, autre secteur = 0.122 ; même secteur, autre classe = 0.142 
+  même classe (toutes paires) = 0.205 ; même secteur (toutes paires) = 0.245 
+
+--- Pour comparaison : classes 2023-2025 (incluent 2025), corrélations 2025 ----
+                            paires  brut residus
+Même secteur et même classe   5073 0.480   0.279
+Même secteur, autre classe    7710 0.354   0.134
+Même classe, autre secteur   26371 0.350   0.170
+Ni l'un ni l'autre           77249 0.251   0.047
+Résidus : même secteur = 0.191 ; même classe, autre secteur = 0.17 ; ni l'un ni l'autre = 0.047 
+Détail par classe (même classe, autre secteur) : moyenne et nombre de paires
+               1        2         3       4      5
+moyenne    0.072    0.133     0.242   0.053  0.273
+paires  7784.000 4046.000 13821.000 682.000 38.000
+Détail par secteur (même secteur, autre classe) : moyenne et nombre de paires
+                              moyenne paires
+Immobilier                      0.339    219
+Consommation de base            0.250    297
+Énergie                         0.220     38
+Matériaux                       0.181    220
+Santé                           0.180    905
+Finance                         0.166   1727
+Consommation discrétionnaire    0.137    806
+Industrie                       0.116   1769
+Services aux collectivités      0.084    133
+Services de communication       0.068    109
+Technologies de l'information   0.034   1487
+Moyennes NON pondérées par le nombre de paires (chaque classe ou secteur compte pour un) :
+  même classe, autre secteur = 0.155 ; même secteur, autre classe = 0.161 
+  même classe (toutes paires) = 0.209 ; même secteur (toutes paires) = 0.245 
+
+--- Rappel de 08 : classes 2023-2025, corrélations 2023-2025 ----
+                            paires  brut residus
+Même secteur et même classe   5073 0.429   0.266
+Même secteur, autre classe    7710 0.312   0.127
+Même classe, autre secteur   26371 0.289   0.132
+Ni l'un ni l'autre           77249 0.212   0.039
+Résidus : même secteur = 0.182 ; même classe, autre secteur = 0.132 ; ni l'un ni l'autre = 0.039 
+Détail par classe (même classe, autre secteur) : moyenne et nombre de paires
+               1        2         3       4      5
+moyenne    0.062    0.102     0.184   0.041  0.293
+paires  7784.000 4046.000 13821.000 682.000 38.000
+Détail par secteur (même secteur, autre classe) : moyenne et nombre de paires
+                              moyenne paires
+Immobilier                      0.388    219
+Énergie                         0.350     38
+Consommation de base            0.206    297
+Services aux collectivités      0.197    133
+Matériaux                       0.158    220
+Finance                         0.152   1727
+Santé                           0.134    905
+Industrie                       0.119   1769
+Consommation discrétionnaire    0.105    806
+Services de communication       0.067    109
+Technologies de l'information   0.047   1487
+Moyennes NON pondérées par le nombre de paires (chaque classe ou secteur compte pour un) :
+  même classe, autre secteur = 0.136 ; même secteur, autre classe = 0.175 
+  même classe (toutes paires) = 0.194 ; même secteur (toutes paires) = 0.243 
+
+--- Permutations ( 2000 tirages, effectifs des groupes conservés) ----
+Paires « même classe, autre secteur » (on mélange les classes) :
+  2023-2025, classes 2023-2025 : observé = 0.132 ; hasard : moyenne = 0.062 , intervalle 95 % = [ 0.059 ; 0.066 ], maximum = 0.069 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+  2025, classes 2023-2024 : observé = 0.15 ; hasard : moyenne = 0.078 , intervalle 95 % = [ 0.074 ; 0.083 ], maximum = 0.086 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+Paires « même secteur, autre classe » (on mélange les secteurs) :
+  2023-2025, classes 2023-2025 : observé = 0.127 ; hasard : moyenne = 0.047 , intervalle 95 % = [ 0.043 ; 0.051 ], maximum = 0.055 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+  2025, classes 2023-2024 : observé = 0.134 ; hasard : moyenne = 0.058 , intervalle 95 % = [ 0.052 ; 0.063 ], maximum = 0.068 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+
+Part des actions hors de la classe majoritaire de leur secteur (en %, on mélange les classes) :
+  classes 2023-2025 : observé = 46.8 ; hasard : moyenne = 61.4 , intervalle 95 % = [ 59.4 ; 62.9 ], minimum = 57.6 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+  classes 2023-2024 : observé = 41.2 ; hasard : moyenne = 59.6 , intervalle 95 % = [ 57.3 ; 61.5 ], minimum = 54.7 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+
+Moyenne des eta^2 des 6 variables actives avec le secteur (en %, on mélange les secteurs) :
+  secteur : observé = 28.9 ; hasard : moyenne = 2.1 , intervalle 95 % = [ 1.3 ; 3.1 ], maximum = 4 ; tirages au moins aussi extrêmes : 0 sur 2000 ; p-valeur <= 1/2001 = 5e-04 
+  Référence théorique (k - 1)/(n - 1) = 2.1 %
+
+--- Paires « même classe, autre secteur » : avec et sans la classe des calmes ----
+2023-2025, classes 2023-2025 : toutes classes = 0.132 ; sans les calmes = 0.074 ; calmes seules = 0.184 ; part des paires venant des calmes = 52.4 %
+2025, classes 2023-2024 (hors échantillon) : toutes classes = 0.15 ; sans les calmes = 0.084 ; calmes seules = 0.223 ; part des paires venant des calmes = 48 %
+Sensibilité moyenne au taux 10 ans par classe (% par point de taux) :
+             Calmes           Chahutées         Pétrolières Suiveuses du marché 
+              -2.58               -2.57                1.21                1.50 
+      Très risquées 
+               0.97 
+Idem, classes et sensibilités 2023-2024 :
+             Calmes           Chahutées         Pétrolières Suiveuses du marché 
+              -2.91                2.12                0.16                2.66 
+      Très risquées 
+               1.00 
+
+--- Corrélation des résidus hebdomadaires : marché seul (A) contre marché + taux (B) ----
+Rendements hebdomadaires : 156 semaines x 483 actions
+                                           paires A_marche B_marche_taux
+Calmes, même classe, autre secteur          13821    0.164         0.149
+Autres classes, même classe, autre secteur  12550    0.085         0.080
+Même secteur                                12783    0.180         0.177
+Ni l'un ni l'autre                          77249    0.037         0.042
+
+--- V de Cramér à tableaux de même taille ----
+2023-2025, CAH coupée en 11 groupes : V avec le secteur = 0.721 (tableau 11 x 11) ; V avec les classes = 0.615 (tableau 11 x 5) -> NON comparables 
+2023-2025, CAH coupée en 5 groupes : V avec le secteur = 0.805 (tableau 5 x 11) ; V avec les classes = 0.574 (tableau 5 x 5) -> comparables 
+HORS ÉCHANTILLON : CAH sur les corrélations 2025 coupée en 5 groupes : V avec le secteur = 0.542 ; V avec les classes 2023-2024 = 0.403 
+(Même CAH coupée en 11 groupes, non comparable : secteur = 0.616 ; classes 2023-2024 = 0.599 )

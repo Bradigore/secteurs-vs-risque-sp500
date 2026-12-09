@@ -1,0 +1,868 @@
+[1] 483  34
+
+--- Hauteurs des 10 dernières fusions (de la dernière à la 10e avant) ----
+ [1] 34.05 23.82 22.91 21.26 13.99 13.89 13.07 10.72 10.45  9.74
+Sauts de hauteur entre fusions successives :
+[1] 10.23  0.91  1.65  7.28  0.10  0.82  2.35  0.27  0.71
+
+--- R^2 = inertie inter / inertie totale selon k ----
+  k R2_CAH R2_kmeans gain_CAH
+  1  0.000     0.000       NA
+  2  0.200     0.257    0.200
+  3  0.299     0.355    0.098
+  4  0.389     0.437    0.091
+  5  0.468     0.514    0.078
+  6  0.501     0.555    0.034
+  7  0.535     0.583    0.033
+  8  0.564     0.608    0.030
+  9  0.584     0.629    0.020
+ 10  0.603     0.647    0.019
+
+--- k = 5 : CAH puis k-means initialisé aux centres de la CAH ----
+R^2 CAH : 0.468 ; R^2 après consolidation k-means : 0.512 
+Itérations du k-means : 3 
+Comparaison CAH (lignes) / k-means (colonnes) :
+   kmeans
+CAH   1   2   3   4   5
+  1 122  24   1  11   1
+  2   2  62  20   1   0
+  3  14  12 156   0   0
+  4   3   0   0  34   0
+  5   0   0   0   0  20
+Actions qui changent de classe : 89 sur 483 
+
+k-means à 50 départs aléatoires : R^2 = 0.514 
+       aleatoire
+retenue   1   2   3   4   5
+      1 138   0   2   1   0
+      2   8  20  69   0   1
+      3  17 160   0   0   0
+      4   0   0   4  42   0
+      5   0   0   1   0  20
+
+--- Moyennes par classe (variables actives, puis supplémentaires) ----
+ classe beta vol_idio perte_max sens_taux sens_petrole sens_dollar rendement
+      1 1.12    24.60     33.40      1.50         0.02        0.11     24.85
+      2 0.80    30.23     47.93     -2.57         0.03       -0.66     -0.71
+      3 0.49    20.08     24.75     -2.58        -0.02       -0.16     10.68
+      4 1.75    42.79     54.60      0.97         0.06        0.17     47.55
+      5 0.83    28.87     40.18      1.21         0.53        0.03      4.90
+ sharpe volatilite effectif
+   0.66      30.05      141
+  -0.18      32.94       98
+   0.28      21.71      177
+   0.78      50.52       46
+   0.02      31.52       21
+Moyennes de l'ensemble :
+        beta     vol_idio    perte_max    sens_taux sens_petrole  sens_dollar 
+        0.87        26.00        35.50        -0.88         0.03        -0.14 
+   rendement       sharpe   volatilite 
+       15.77         0.34        29.59 
+
+Moyennes centrées-réduites par classe (écart à la moyenne en écarts-types) :
+ classe  beta vol_idio perte_max sens_taux sens_petrole sens_dollar
+      1  0.52    -0.16     -0.15      0.65        -0.11        0.53
+      2 -0.14     0.49      0.90     -0.46        -0.04       -1.07
+      3 -0.81    -0.69     -0.77     -0.46        -0.37       -0.04
+      4  1.84     1.95      1.38      0.51         0.20        0.66
+      5 -0.09     0.33      0.34      0.57         3.53        0.37
+
+--- eta^2 de chaque variable avec la classe ----
+        beta     vol_idio    perte_max    sens_taux sens_petrole  sens_dollar 
+       0.646        0.601        0.575        0.285        0.601        0.365 
+   rendement       sharpe   volatilite 
+       0.263        0.253        0.682 
+
+--- Le secteur face à une partition optimisée en 11 groupes ----
+R^2 du secteur (11 modalités) : 0.289 
+R^2 du k-means à 11 groupes (50 départs) : 0.663 
+Part captée par le secteur, rapportée au k-means à 11 groupes : 43.6 %
+Référence du hasard, (k - 1)/(n - 1) avec k = 11 : 0.0207 ; avec k = 5 : 0.0083 
+R^2 du secteur rapporté à la référence du hasard : 13.9 fois
+Part captée par les 5 classes, rapportée au k-means à 11 groupes : 77.3 %
+Médiane du rendement par classe :
+    1     2     3     4     5 
+21.85 -1.51 10.04 39.84  7.85 
+
+Accord avec le k-means aléatoire (classes appariées au mieux) : 88.8 % des actions
+
+Noms des classes :
+                    1                     2                     3 
+"Suiveuses du marché"           "Chahutées"              "Calmes" 
+                    4                     5 
+      "Très risquées"         "Pétrolières" 
+
+--- Tableau de contingence secteurs x classes ----
+                               classe
+secteur                           1   2   3   4   5 Sum
+  Consommation de base            1  10  23   1   0  35
+  Consommation discrétionnaire   14  14  13   6   0  47
+  Énergie                         0   0   2   0  19  21
+  Finance                        41   7  24   4   0  76
+  Immobilier                      1  10  19   0   0  30
+  Industrie                      38   7  27   4   0  76
+  Matériaux                       4   8  10   1   2  25
+  Santé                           3  30  23   1   0  57
+  Services aux collectivités      1   2  25   2   0  30
+  Services de communication       8   5   4   1   0  18
+  Technologies de l'information  30   5   7  26   0  68
+  Sum                           141  98 177  46  21 483
+
+Profils lignes (% de chaque secteur dans chaque classe) :
+                               classe
+secteur                            1    2    3    4    5
+  Consommation de base           2.9 28.6 65.7  2.9  0.0
+  Consommation discrétionnaire  29.8 29.8 27.7 12.8  0.0
+  Énergie                        0.0  0.0  9.5  0.0 90.5
+  Finance                       53.9  9.2 31.6  5.3  0.0
+  Immobilier                     3.3 33.3 63.3  0.0  0.0
+  Industrie                     50.0  9.2 35.5  5.3  0.0
+  Matériaux                     16.0 32.0 40.0  4.0  8.0
+  Santé                          5.3 52.6 40.4  1.8  0.0
+  Services aux collectivités     3.3  6.7 83.3  6.7  0.0
+  Services de communication     44.4 27.8 22.2  5.6  0.0
+  Technologies de l'information 44.1  7.4 10.3 38.2  0.0
+Profil moyen (% de chaque classe) :
+classe
+   1    2    3    4    5 
+29.2 20.3 36.6  9.5  4.3 
+
+Khi-deux = 637.43 ; ddl = 40 ; seuil de la table à 5 % = 55.76 ; p-valeur = 1.23e-108 ; V de Cramér = 0.574 
+Effectif théorique minimal : 0.78 ; cases sous 5 : 20 sur 55 
+p-valeur par simulation (10 000 tableaux) : 1e-04 
+
+--- Classe majoritaire de chaque secteur et part de ses actions dedans ----
+                              classe_majoritaire                 nom part_pct
+Consommation de base                           3              Calmes     65.7
+Consommation discrétionnaire                   1 Suiveuses du marché     29.8
+Énergie                                        5         Pétrolières     90.5
+Finance                                        1 Suiveuses du marché     53.9
+Immobilier                                     3              Calmes     63.3
+Industrie                                      1 Suiveuses du marché     50.0
+Matériaux                                      3              Calmes     40.0
+Santé                                          2           Chahutées     52.6
+Services aux collectivités                     3              Calmes     83.3
+Services de communication                      1 Suiveuses du marché     44.4
+Technologies de l'information                  1 Suiveuses du marché     44.1
+
+Actions hors secteur : 226 sur 483 soit 46.8 %
+
+Composition de la classe des pétrolières :
+
+  Énergie Matériaux 
+       19         2 
+Actions de l'énergie hors de la classe des pétrolières :
+               societe classe sens_petrole
+KMI      Kinder Morgan      3         0.18
+WMB Williams Companies      3         0.15
+
+Liste complète des actions hors secteur :
+                                     societe                       secteur
+ADM                   Archer Daniels Midland          Consommation de base
+BF-B                            Brown–Forman          Consommation de base
+CAG                           Conagra Brands          Consommation de base
+STZ                     Constellation Brands          Consommation de base
+DG                            Dollar General          Consommation de base
+DLTR                             Dollar Tree          Consommation de base
+HSY                    Hershey Company (The)          Consommation de base
+HRL                             Hormel Foods          Consommation de base
+LW                               Lamb Weston          Consommation de base
+TGT                       Target Corporation          Consommation de base
+BG                              Bunge Global          Consommation de base
+EL              Estée Lauder Companies (The)          Consommation de base
+AZO                                 AutoZone  Consommation discrétionnaire
+DRI                       Darden Restaurants  Consommation discrétionnaire
+DPZ                                 Domino's  Consommation discrétionnaire
+GPC                    Genuine Parts Company  Consommation discrétionnaire
+HD                          Home Depot (The)  Consommation discrétionnaire
+LOW                                   Lowe's  Consommation discrétionnaire
+MCD                               McDonald's  Consommation discrétionnaire
+NVR                                NVR, Inc.  Consommation discrétionnaire
+ORLY                     O’Reilly Automotive  Consommation discrétionnaire
+ROST                             Ross Stores  Consommation discrétionnaire
+TJX                            TJX Companies  Consommation discrétionnaire
+TSCO                          Tractor Supply  Consommation discrétionnaire
+YUM                              Yum! Brands  Consommation discrétionnaire
+APTV                                   Aptiv  Consommation discrétionnaire
+CMG                   Chipotle Mexican Grill  Consommation discrétionnaire
+DASH                                DoorDash  Consommation discrétionnaire
+DHI                             D. R. Horton  Consommation discrétionnaire
+EBAY                               eBay Inc.  Consommation discrétionnaire
+F                         Ford Motor Company  Consommation discrétionnaire
+HAS                                   Hasbro  Consommation discrétionnaire
+LVS                          Las Vegas Sands  Consommation discrétionnaire
+LEN                                   Lennar  Consommation discrétionnaire
+NKE                               Nike, Inc.  Consommation discrétionnaire
+POOL                        Pool Corporation  Consommation discrétionnaire
+PHM                               PulteGroup  Consommation discrétionnaire
+ULTA                             Ulta Beauty  Consommation discrétionnaire
+WYNN                            Wynn Resorts  Consommation discrétionnaire
+CCL                                 Carnival  Consommation discrétionnaire
+DECK                          Deckers Brands  Consommation discrétionnaire
+LULU                     Lululemon Athletica  Consommation discrétionnaire
+NCLH          Norwegian Cruise Line Holdings  Consommation discrétionnaire
+TSLA                             Tesla, Inc.  Consommation discrétionnaire
+WSM                    Williams-Sonoma, Inc.  Consommation discrétionnaire
+KMI                            Kinder Morgan                       Énergie
+WMB                       Williams Companies                       Énergie
+AFL                                    Aflac                       Finance
+AON                                  Aon plc                       Finance
+ACGL                      Arch Capital Group                       Finance
+AJG                Arthur J. Gallagher & Co.                       Finance
+BRK-B                     Berkshire Hathaway                       Finance
+BLK                                BlackRock                       Finance
+BRO                            Brown & Brown                       Finance
+CBOE                     Cboe Global Markets                       Finance
+CB                             Chubb Limited                       Finance
+CINF                    Cincinnati Financial                       Finance
+CME                                CME Group                       Finance
+HIG                           Hartford (The)                       Finance
+ICE                Intercontinental Exchange                       Finance
+JKHY                 Jack Henry & Associates                       Finance
+L                          Loews Corporation                       Finance
+MMC                           Marsh McLennan                       Finance
+MA                                Mastercard                       Finance
+MCO                      Moody's Corporation                       Finance
+NDAQ                            Nasdaq, Inc.                       Finance
+SPGI                              S&P Global                       Finance
+TRV                Travelers Companies (The)                       Finance
+V                                  Visa Inc.                       Finance
+WRB                W. R. Berkley Corporation                       Finance
+WTW                     Willis Towers Watson                       Finance
+ERIE                          Erie Indemnity                       Finance
+FDS                                  FactSet                       Finance
+FIS   Fidelity National Information Services                       Finance
+FISV                                  Fiserv                       Finance
+BEN                       Franklin Resources                       Finance
+GL                                Globe Life                       Finance
+PYPL                                  PayPal                       Finance
+XYZ                              Block, Inc.                       Finance
+COIN                                Coinbase                       Finance
+KEY                                  KeyCorp                       Finance
+HOOD                       Robinhood Markets                       Finance
+ARE          Alexandria Real Estate Equities                    Immobilier
+AMT                           American Tower                    Immobilier
+BXP                                BXP, Inc.                    Immobilier
+CSGP                            CoStar Group                    Immobilier
+CCI                             Crown Castle                    Immobilier
+EXR                      Extra Space Storage                    Immobilier
+DOC                    Healthpeak Properties                    Immobilier
+IRM                            Iron Mountain                    Immobilier
+SBAC                      SBA Communications                    Immobilier
+WY                              Weyerhaeuser                    Immobilier
+HST                    Host Hotels & Resorts                    Immobilier
+AOS                              A. O. Smith                     Industrie
+ALLE                                Allegion                     Industrie
+ADP                Automatic Data Processing                     Industrie
+BR            Broadridge Financial Solutions                     Industrie
+CTAS                                  Cintas                     Industrie
+CSX                          CSX Corporation                     Industrie
+DE                           Deere & Company                     Industrie
+EXPD                Expeditors International                     Industrie
+FAST                                Fastenal                     Industrie
+GD                          General Dynamics                     Industrie
+HON                                Honeywell                     Industrie
+ITW                      Illinois Tool Works                     Industrie
+LHX                                 L3Harris                     Industrie
+LDOS                                  Leidos                     Industrie
+LMT                          Lockheed Martin                     Industrie
+MAS                                    Masco                     Industrie
+NSC                         Norfolk Southern                     Industrie
+NOC                         Northrop Grumman                     Industrie
+OTIS                          Otis Worldwide                     Industrie
+PAYX                                 Paychex                     Industrie
+RTX                          RTX Corporation                     Industrie
+RSG                        Republic Services                     Industrie
+ROL                            Rollins, Inc.                     Industrie
+SNA                                  Snap-on                     Industrie
+UNP                Union Pacific Corporation                     Industrie
+VRSK                        Verisk Analytics                     Industrie
+WM                          Waste Management                     Industrie
+BLDR                    Builders FirstSource                     Industrie
+EFX                                  Equifax                     Industrie
+HII            Huntington Ingalls Industries                     Industrie
+JBHT                               J.B. Hunt                     Industrie
+ODFL                            Old Dominion                     Industrie
+SWK                   Stanley Black & Decker                     Industrie
+UPS                    United Parcel Service                     Industrie
+AXON                         Axon Enterprise                     Industrie
+GNRC                                 Generac                     Industrie
+PAYC                                  Paycom                     Industrie
+UAL                 United Airlines Holdings                     Industrie
+CTVA                                 Corteva                     Matériaux
+DOW                                 Dow Inc.                     Matériaux
+FCX                         Freeport-McMoRan                     Matériaux
+IFF       International Flavors & Fragrances                     Matériaux
+LYB                           LyondellBasell                     Matériaux
+NEM                                  Newmont                     Matériaux
+PPG                           PPG Industries                     Matériaux
+SW                          Smurfit Westrock                     Matériaux
+CF                             CF Industries                     Matériaux
+MOS                     Mosaic Company (The)                     Matériaux
+DD                                    DuPont                     Matériaux
+IP                       International Paper                     Matériaux
+NUE                                    Nucor                     Matériaux
+STLD                          Steel Dynamics                     Matériaux
+ALB                    Albemarle Corporation                     Matériaux
+ABT                      Abbott Laboratories                         Santé
+ABBV                                  AbbVie                         Santé
+AMGN                                   Amgen                         Santé
+BDX                         Becton Dickinson                         Santé
+BSX                        Boston Scientific                         Santé
+BMY                     Bristol Myers Squibb                         Santé
+CAH                          Cardinal Health                         Santé
+COR                                  Cencora                         Santé
+GILD                         Gilead Sciences                         Santé
+HCA                           HCA Healthcare                         Santé
+HSIC                            Henry Schein                         Santé
+INCY                                  Incyte                         Santé
+JNJ                        Johnson & Johnson                         Santé
+LH                                   Labcorp                         Santé
+MCK                     McKesson Corporation                         Santé
+MDT                                Medtronic                         Santé
+MRK                              Merck & Co.                         Santé
+DGX                        Quest Diagnostics                         Santé
+STE                                   Steris                         Santé
+SYK                      Stryker Corporation                         Santé
+UHS                Universal Health Services                         Santé
+VRTX                  Vertex Pharmaceuticals                         Santé
+ZBH                            Zimmer Biomet                         Santé
+ISRG                      Intuitive Surgical                         Santé
+LLY                              Lilly (Eli)                         Santé
+VTRS                                 Viatris                         Santé
+ALGN                        Align Technology                         Santé
+EIX                     Edison International    Services aux collectivités
+NEE                           NextEra Energy    Services aux collectivités
+NRG                               NRG Energy    Services aux collectivités
+CEG                     Constellation Energy    Services aux collectivités
+VST                             Vistra Corp.    Services aux collectivités
+T                                       AT&T     Services de communication
+OMC                            Omnicom Group     Services de communication
+TMUS                             T-Mobile US     Services de communication
+VZ                                   Verizon     Services de communication
+CHTR                  Charter Communications     Services de communication
+CMCSA                                Comcast     Services de communication
+MTCH                             Match Group     Services de communication
+PSKY          Paramount Skydance Corporation     Services de communication
+TKO                       TKO Group Holdings     Services de communication
+TTD                         Trade Desk (The)     Services de communication
+CTSH                               Cognizant Technologies de l'information
+IBM                                      IBM Technologies de l'information
+MSI                       Motorola Solutions Technologies de l'information
+ROP                       Roper Technologies Technologies de l'information
+TDY                    Teledyne Technologies Technologies de l'information
+TYL                       Tyler Technologies Technologies de l'information
+VRSN                                Verisign Technologies de l'information
+ADBE                              Adobe Inc. Technologies de l'information
+AKAM                     Akamai Technologies Technologies de l'information
+EPAM                            EPAM Systems Technologies de l'information
+GEN                              Gen Digital Technologies de l'information
+QCOM                                Qualcomm Technologies de l'information
+AMD                   Advanced Micro Devices Technologies de l'information
+AMAT                       Applied Materials Technologies de l'information
+APP                                 AppLovin Technologies de l'information
+ANET                         Arista Networks Technologies de l'information
+AVGO                                Broadcom Technologies de l'information
+CRWD                             CrowdStrike Technologies de l'information
+DDOG                                 Datadog Technologies de l'information
+DELL                       Dell Technologies Technologies de l'information
+FSLR                             First Solar Technologies de l'information
+HPE               Hewlett Packard Enterprise Technologies de l'information
+INTC                                   Intel Technologies de l'information
+LRCX                            Lam Research Technologies de l'information
+MCHP                    Microchip Technology Technologies de l'information
+MU                         Micron Technology Technologies de l'information
+MPWR                Monolithic Power Systems Technologies de l'information
+NVDA                                  Nvidia Technologies de l'information
+ON                          ON Semiconductor Technologies de l'information
+ORCL                      Oracle Corporation Technologies de l'information
+PLTR                   Palantir Technologies Technologies de l'information
+STX                       Seagate Technology Technologies de l'information
+SWKS                      Skyworks Solutions Technologies de l'information
+SMCI                              Supermicro Technologies de l'information
+SNPS                                Synopsys Technologies de l'information
+TER                                 Teradyne Technologies de l'information
+WDC                          Western Digital Technologies de l'information
+ZBRA                      Zebra Technologies Technologies de l'information
+                   classe   classe_du_secteur  beta vol_idio perte_max
+ADM             Chahutées              Calmes  0.43    27.69     50.03
+BF-B            Chahutées              Calmes  0.55    28.95     62.30
+CAG             Chahutées              Calmes  0.11    22.03     52.41
+STZ             Chahutées              Calmes  0.53    23.47     51.28
+DG              Chahutées              Calmes  0.09    39.65     71.36
+DLTR            Chahutées              Calmes  0.62    37.53     61.91
+HSY             Chahutées              Calmes  0.14    23.34     45.25
+HRL             Chahutées              Calmes  0.16    24.72     49.60
+LW              Chahutées              Calmes  0.62    40.38     61.83
+TGT             Chahutées              Calmes  0.86    31.60     49.78
+BG    Suiveuses du marché              Calmes  0.48    27.65     38.82
+EL          Très risquées              Calmes  1.28    40.14     81.40
+AZO                Calmes Suiveuses du marché  0.32    21.07     22.12
+DRI                Calmes Suiveuses du marché  0.59    22.01     23.92
+DPZ                Calmes Suiveuses du marché  0.62    26.51     24.38
+GPC                Calmes Suiveuses du marché  0.68    25.28     37.63
+HD                 Calmes Suiveuses du marché  0.76    18.46     21.79
+LOW                Calmes Suiveuses du marché  0.77    20.12     24.83
+MCD                Calmes Suiveuses du marché  0.30    16.28     17.21
+NVR                Calmes Suiveuses du marché  0.69    22.35     32.49
+ORLY               Calmes Suiveuses du marché  0.29    19.59     18.07
+ROST               Calmes Suiveuses du marché  0.73    19.88     21.08
+TJX                Calmes Suiveuses du marché  0.53    14.97     11.04
+TSCO               Calmes Suiveuses du marché  0.66    23.43     24.13
+YUM                Calmes Suiveuses du marché  0.43    18.27     17.89
+APTV            Chahutées Suiveuses du marché  1.23    30.38     61.06
+CMG             Chahutées Suiveuses du marché  0.88    29.16     56.51
+DASH            Chahutées Suiveuses du marché  1.44    35.05     33.37
+DHI             Chahutées Suiveuses du marché  0.76    31.37     41.28
+EBAY            Chahutées Suiveuses du marché  0.72    28.53     25.20
+F               Chahutées Suiveuses du marché  1.06    30.96     36.51
+HAS             Chahutées Suiveuses du marché  1.01    29.72     40.27
+LVS             Chahutées Suiveuses du marché  0.99    29.74     51.18
+LEN             Chahutées Suiveuses du marché  0.85    28.78     44.49
+NKE             Chahutées Suiveuses du marché  0.92    31.28     57.40
+POOL            Chahutées Suiveuses du marché  0.92    27.86     43.95
+PHM             Chahutées Suiveuses du marché  0.91    28.97     38.01
+ULTA            Chahutées Suiveuses du marché  0.79    31.46     44.56
+WYNN            Chahutées Suiveuses du marché  1.11    30.30     41.69
+CCL         Très risquées Suiveuses du marché  1.83    37.87     42.85
+DECK        Très risquées Suiveuses du marché  1.25    38.58     64.35
+LULU        Très risquées Suiveuses du marché  1.16    37.09     68.73
+NCLH        Très risquées Suiveuses du marché  1.77    42.88     46.68
+TSLA        Très risquées Suiveuses du marché  2.32    48.82     53.77
+WSM         Très risquées Suiveuses du marché  1.39    38.36     36.79
+KMI                Calmes         Pétrolières  0.59    18.63     18.40
+WMB                Calmes         Pétrolières  0.63    20.04     12.83
+AFL                Calmes Suiveuses du marché  0.49    19.11     16.57
+AON                Calmes Suiveuses du marché  0.41    19.39     20.00
+ACGL               Calmes Suiveuses du marché  0.46    23.12     22.43
+AJG                Calmes Suiveuses du marché  0.40    19.81     31.34
+BRK-B              Calmes Suiveuses du marché  0.55    13.41     14.95
+BLK                Calmes Suiveuses du marché  1.10    15.83     23.74
+BRO                Calmes Suiveuses du marché  0.48    20.10     38.27
+CBOE               Calmes Suiveuses du marché -0.11    20.13     14.48
+CB                 Calmes Suiveuses du marché  0.30    18.78     19.26
+CINF               Calmes Suiveuses du marché  0.70    21.68     24.08
+CME                Calmes Suiveuses du marché  0.03    17.72     11.65
+HIG                Calmes Suiveuses du marché  0.56    19.26     16.74
+ICE                Calmes Suiveuses du marché  0.56    15.70     22.53
+JKHY               Calmes Suiveuses du marché  0.52    21.37     23.55
+L                  Calmes Suiveuses du marché  0.58    15.83     14.51
+MMC                Calmes Suiveuses du marché  0.42    15.97     27.07
+MA                 Calmes Suiveuses du marché  0.77    14.77     16.73
+MCO                Calmes Suiveuses du marché  1.04    16.60     24.65
+NDAQ               Calmes Suiveuses du marché  0.83    18.57     24.50
+SPGI               Calmes Suiveuses du marché  0.85    16.43     19.87
+TRV                Calmes Suiveuses du marché  0.48    21.01     17.15
+V                  Calmes Suiveuses du marché  0.73    14.91     15.01
+WRB                Calmes Suiveuses du marché  0.32    21.90     24.42
+WTW                Calmes Suiveuses du marché  0.37    19.94     23.08
+ERIE            Chahutées Suiveuses du marché  0.43    28.96     48.64
+FDS             Chahutées Suiveuses du marché  0.66    21.59     48.34
+FIS             Chahutées Suiveuses du marché  0.76    26.33     37.72
+FISV            Chahutées Suiveuses du marché  0.75    36.25     74.86
+BEN             Chahutées Suiveuses du marché  1.12    24.12     44.55
+GL              Chahutées Suiveuses du marché  0.61    40.90     61.62
+PYPL            Chahutées Suiveuses du marché  1.32    30.12     42.05
+XYZ         Très risquées Suiveuses du marché  1.89    41.77     55.64
+COIN        Très risquées Suiveuses du marché  2.65    73.24     55.92
+KEY         Très risquées Suiveuses du marché  1.44    35.93     54.96
+HOOD        Très risquées Suiveuses du marché  2.44    49.93     47.66
+ARE             Chahutées              Calmes  0.95    30.67     69.80
+AMT             Chahutées              Calmes  0.24    25.08     31.21
+BXP             Chahutées              Calmes  1.16    30.78     39.56
+CSGP            Chahutées              Calmes  0.94    26.07     34.90
+CCI             Chahutées              Calmes  0.35    24.73     41.29
+EXR             Chahutées              Calmes  0.70    25.85     37.00
+DOC             Chahutées              Calmes  0.70    23.27     42.73
+IRM             Chahutées              Calmes  0.99    23.64     39.03
+SBAC            Chahutées              Calmes  0.38    26.48     38.42
+WY              Chahutées              Calmes  0.76    21.67     37.98
+HST   Suiveuses du marché              Calmes  1.08    21.61     36.03
+AOS                Calmes Suiveuses du marché  0.75    22.76     34.30
+ALLE               Calmes Suiveuses du marché  0.81    20.73     23.72
+ADP                Calmes Suiveuses du marché  0.60    16.56     23.01
+BR                 Calmes Suiveuses du marché  0.66    17.19     18.19
+CTAS               Calmes Suiveuses du marché  0.74    17.80     19.88
+CSX                Calmes Suiveuses du marché  0.74    18.81     29.44
+DE                 Calmes Suiveuses du marché  0.77    23.39     21.59
+EXPD               Calmes Suiveuses du marché  0.75    21.39     21.26
+FAST               Calmes Suiveuses du marché  0.74    20.21     21.90
+GD                 Calmes Suiveuses du marché  0.54    17.30     22.55
+HON                Calmes Suiveuses du marché  0.77    16.95     22.10
+ITW                Calmes Suiveuses du marché  0.78    15.80     20.63
+LHX                Calmes Suiveuses du marché  0.43    20.46     25.98
+LDOS               Calmes Suiveuses du marché  0.53    24.61     36.86
+LMT                Calmes Suiveuses du marché  0.17    20.71     31.79
+MAS                Calmes Suiveuses du marché  1.01    23.25     30.95
+NSC                Calmes Suiveuses du marché  0.83    20.96     26.80
+NOC                Calmes Suiveuses du marché  0.10    22.91     21.29
+OTIS               Calmes Suiveuses du marché  0.60    18.30     18.90
+PAYX               Calmes Suiveuses du marché  0.67    19.27     30.94
+RTX                Calmes Suiveuses du marché  0.49    22.08     32.84
+RSG                Calmes Suiveuses du marché  0.30    15.73     20.50
+ROL                Calmes Suiveuses du marché  0.40    21.00     26.33
+SNA                Calmes Suiveuses du marché  0.80    20.02     20.77
+UNP                Calmes Suiveuses du marché  0.70    19.14     17.75
+VRSK               Calmes Suiveuses du marché  0.38    20.67     35.06
+WM                 Calmes Suiveuses du marché  0.25    17.38     18.14
+BLDR            Chahutées Suiveuses du marché  1.33    38.72     55.07
+EFX             Chahutées Suiveuses du marché  1.11    26.07     32.96
+HII             Chahutées Suiveuses du marché  0.66    30.65     45.21
+JBHT            Chahutées Suiveuses du marché  0.99    28.35     42.41
+ODFL            Chahutées Suiveuses du marché  1.18    30.60     45.18
+SWK             Chahutées Suiveuses du marché  1.43    30.54     48.31
+UPS             Chahutées Suiveuses du marché  0.82    24.90     52.19
+AXON        Très risquées Suiveuses du marché  1.05    42.32     40.34
+GNRC        Très risquées Suiveuses du marché  1.53    40.34     47.76
+PAYC        Très risquées Suiveuses du marché  1.10    39.79     61.91
+UAL         Très risquées Suiveuses du marché  1.72    38.94     49.19
+CTVA            Chahutées              Calmes  0.68    25.12     31.90
+DOW             Chahutées              Calmes  1.13    28.46     62.16
+FCX             Chahutées              Calmes  1.49    33.30     46.34
+IFF             Chahutées              Calmes  0.79    28.89     45.07
+LYB             Chahutées              Calmes  0.99    25.60     55.35
+NEM             Chahutées              Calmes  0.58    35.86     43.60
+PPG             Chahutées              Calmes  0.96    19.73     37.41
+SW              Chahutées              Calmes  0.90    38.21     40.52
+CF            Pétrolières              Calmes  0.44    29.86     32.72
+MOS           Pétrolières              Calmes  0.82    34.03     57.67
+DD    Suiveuses du marché              Calmes  1.14    23.14     37.84
+IP    Suiveuses du marché              Calmes  0.85    30.16     38.34
+NUE   Suiveuses du marché              Calmes  1.19    29.18     47.79
+STLD  Suiveuses du marché              Calmes  1.22    29.99     32.20
+ALB         Très risquées              Calmes  1.75    49.26     81.98
+ABT                Calmes           Chahutées  0.31    19.47     20.88
+ABBV               Calmes           Chahutées  0.32    22.73     20.74
+AMGN               Calmes           Chahutées  0.51    23.63     22.74
+BDX                Calmes           Chahutées  0.49    22.21     40.06
+BSX                Calmes           Chahutées  0.62    18.17     15.52
+BMY                Calmes           Chahutées  0.29    25.58     43.48
+CAH                Calmes           Chahutées  0.33    22.85     18.14
+COR                Calmes           Chahutées  0.05    18.89     11.92
+GILD               Calmes           Chahutées  0.36    23.87     26.59
+HCA                Calmes           Chahutées  0.46    23.64     28.45
+HSIC               Calmes           Chahutées  0.58    24.34     30.52
+INCY               Calmes           Chahutées  0.51    28.88     40.50
+JNJ                Calmes           Chahutées  0.10    17.14     17.43
+LH                 Calmes           Chahutées  0.59    19.77     17.36
+MCK                Calmes           Chahutées  0.13    22.99     23.91
+MDT                Calmes           Chahutées  0.47    19.07     22.77
+MRK                Calmes           Chahutées  0.31    23.49     43.44
+DGX                Calmes           Chahutées  0.28    20.10     21.24
+STE                Calmes           Chahutées  0.63    21.72     19.93
+SYK                Calmes           Chahutées  0.70    18.53     16.56
+UHS                Calmes           Chahutées  0.69    26.98     35.64
+VRTX               Calmes           Chahutées  0.53    26.75     29.07
+ZBH                Calmes           Chahutées  0.43    23.83     38.66
+ISRG  Suiveuses du marché           Chahutées  1.19    25.01     29.63
+LLY   Suiveuses du marché           Chahutées  0.65    32.05     34.48
+VTRS  Suiveuses du marché           Chahutées  0.75    28.37     45.02
+ALGN        Très risquées           Chahutées  1.49    43.88     67.59
+EIX             Chahutées              Calmes  0.55    24.65     43.88
+NEE             Chahutées              Calmes  0.43    26.44     41.33
+NRG   Suiveuses du marché              Calmes  1.40    35.27     26.22
+CEG         Très risquées              Calmes  1.52    43.96     50.70
+VST         Très risquées              Calmes  1.69    46.58     48.80
+T                  Calmes Suiveuses du marché  0.15    23.20     32.01
+OMC                Calmes Suiveuses du marché  0.74    23.60     32.65
+TMUS               Calmes Suiveuses du marché  0.28    21.18     27.59
+VZ                 Calmes Suiveuses du marché  0.17    21.59     22.73
+CHTR            Chahutées Suiveuses du marché  0.88    34.83     57.38
+CMCSA           Chahutées Suiveuses du marché  0.68    22.89     39.87
+MTCH            Chahutées Suiveuses du marché  0.99    35.21     49.46
+PSKY            Chahutées Suiveuses du marché  0.84    55.30     60.73
+TKO             Chahutées Suiveuses du marché  0.72    32.60     34.80
+TTD         Très risquées Suiveuses du marché  1.69    53.44     74.06
+CTSH               Calmes Suiveuses du marché  0.86    19.60     26.97
+IBM                Calmes Suiveuses du marché  0.69    21.42     19.82
+MSI                Calmes Suiveuses du marché  0.60    17.81     27.01
+ROP                Calmes Suiveuses du marché  0.71    14.83     25.63
+TDY                Calmes Suiveuses du marché  0.82    18.18     18.97
+TYL                Calmes Suiveuses du marché  0.80    23.03     30.88
+VRSN               Calmes Suiveuses du marché  0.55    19.40     26.35
+ADBE            Chahutées Suiveuses du marché  1.15    28.28     50.78
+AKAM            Chahutées Suiveuses du marché  1.00    29.03     46.84
+EPAM            Chahutées Suiveuses du marché  1.25    38.06     62.51
+GEN             Chahutées Suiveuses du marché  0.95    25.63     34.03
+QCOM            Chahutées Suiveuses du marché  1.62    26.67     44.23
+AMD         Très risquées Suiveuses du marché  2.10    41.49     63.00
+AMAT        Très risquées Suiveuses du marché  1.80    30.68     49.88
+APP         Très risquées Suiveuses du marché  2.23    66.78     57.00
+ANET        Très risquées Suiveuses du marché  1.77    40.30     50.42
+AVGO        Très risquées Suiveuses du marché  1.95    37.23     41.15
+CRWD        Très risquées Suiveuses du marché  1.68    36.96     44.44
+DDOG        Très risquées Suiveuses du marché  1.48    43.90     48.41
+DELL        Très risquées Suiveuses du marché  1.71    42.62     59.59
+FSLR        Très risquées Suiveuses du marché  1.20    53.51     59.97
+HPE         Très risquées Suiveuses du marché  1.49    30.60     48.36
+INTC        Très risquées Suiveuses du marché  1.67    45.98     63.80
+LRCX        Très risquées Suiveuses du marché  1.96    31.12     47.10
+MCHP        Très risquées Suiveuses du marché  1.99    33.39     63.77
+MU          Très risquées Suiveuses du marché  2.03    41.22     57.63
+MPWR        Très risquées Suiveuses du marché  2.34    40.54     51.65
+NVDA        Très risquées Suiveuses du marché  2.15    38.40     36.88
+ON          Très risquées Suiveuses du marché  1.99    41.09     70.44
+ORCL        Très risquées Suiveuses du marché  1.37    38.52     45.55
+PLTR        Très risquées Suiveuses du marché  2.34    56.86     40.61
+STX         Très risquées Suiveuses du marché  1.39    35.20     40.00
+SWKS        Très risquées Suiveuses du marché  1.66    31.25     58.20
+SMCI        Très risquées Suiveuses du marché  2.37    88.48     84.84
+SNPS        Très risquées Suiveuses du marché  1.52    34.89     40.53
+TER         Très risquées Suiveuses du marché  1.94    36.14     58.18
+WDC         Très risquées Suiveuses du marché  1.67    36.83     49.65
+ZBRA        Très risquées Suiveuses du marché  1.62    31.17     49.29
+      sens_taux sens_petrole sens_dollar
+ADM        3.69         0.11       -0.73
+BF-B       3.07        -0.11       -1.25
+CAG       -3.87        -0.09       -0.56
+STZ        1.04        -0.03       -0.55
+DG        -1.77         0.10       -2.01
+DLTR       0.01         0.12       -0.93
+HSY       -2.95        -0.04       -0.68
+HRL       -1.75        -0.02       -0.70
+LW        -4.44        -0.12       -0.17
+TGT       -2.29        -0.01       -0.56
+BG         3.11         0.16       -0.34
+EL         1.46         0.16       -0.75
+AZO       -0.81        -0.04       -0.07
+DRI       -2.50         0.00       -0.07
+DPZ       -7.41         0.11       -0.35
+GPC       -0.74        -0.15       -0.24
+HD        -6.20        -0.02        0.10
+LOW       -6.40        -0.08        0.14
+MCD       -2.92        -0.06       -0.69
+NVR       -6.90        -0.11       -0.41
+ORLY      -2.50        -0.02        0.48
+ROST      -0.97        -0.10       -0.06
+TJX       -1.72        -0.07        0.12
+TSCO      -0.53         0.01       -0.27
+YUM       -3.02        -0.03       -0.46
+APTV      -2.39         0.11       -0.75
+CMG       -2.09        -0.07        0.22
+DASH      -3.99         0.00       -0.47
+DHI      -12.64        -0.10       -0.54
+EBAY      -1.41         0.15       -0.74
+F         -0.82         0.20       -0.79
+HAS       -4.00         0.07       -0.11
+LVS       -1.22         0.13       -0.33
+LEN      -11.15        -0.13       -0.49
+NKE       -2.30        -0.14       -0.71
+POOL      -4.56        -0.03       -0.80
+PHM      -10.92        -0.11       -0.56
+ULTA      -4.12        -0.03       -0.43
+WYNN       2.34         0.14       -0.64
+CCL        3.11        -0.13        0.86
+DECK       1.04        -0.10        0.57
+LULU       4.10        -0.11        0.00
+NCLH       1.71        -0.01        0.90
+TSLA      -0.06         0.03        0.69
+WSM       -1.27         0.02        0.40
+KMI       -1.04         0.18        0.17
+WMB       -1.27         0.15        0.34
+AFL        1.03         0.08       -0.21
+AON       -1.73        -0.06        0.21
+ACGL       1.75         0.05        0.21
+AJG        0.23        -0.05       -0.01
+BRK-B      0.65         0.03       -0.02
+BLK       -0.33        -0.04       -0.34
+BRO       -0.86        -0.02       -0.19
+CBOE       0.41        -0.05       -0.30
+CB        -0.80         0.01        0.20
+CINF      -2.05         0.01        0.72
+CME        0.82        -0.04       -0.01
+HIG       -0.05        -0.03        0.23
+ICE       -4.11         0.10       -0.32
+JKHY       0.47         0.03       -0.42
+L          1.38         0.03        0.31
+MMC        0.51        -0.08       -0.05
+MA        -1.05        -0.07        0.16
+MCO       -4.13        -0.05        0.03
+NDAQ      -1.74        -0.05        0.19
+SPGI      -4.58        -0.04        0.04
+TRV       -1.57        -0.06        0.33
+V          0.87        -0.11        0.10
+WRB       -1.56         0.06        0.10
+WTW       -0.21        -0.05        0.02
+ERIE      -2.02         0.11       -0.24
+FDS       -1.06        -0.03       -0.13
+FIS       -1.87         0.16       -0.20
+FISV      -0.34         0.09       -0.25
+BEN       -1.89         0.03       -0.54
+GL         0.65         0.03       -0.44
+PYPL      -0.39        -0.02       -0.55
+XYZ       -4.78        -0.07       -0.08
+COIN      -3.96        -0.32       -0.85
+KEY       -1.06         0.22        0.48
+HOOD       3.74         0.12       -0.52
+ARE       -9.84         0.15       -0.50
+AMT      -13.22         0.09       -1.05
+BXP       -8.16         0.32       -0.26
+CSGP      -3.72         0.12       -0.78
+CCI      -12.26         0.04       -0.72
+EXR       -9.32         0.04       -0.65
+DOC       -7.59         0.13       -0.38
+IRM       -5.73         0.06       -0.09
+SBAC     -10.41        -0.01       -0.92
+WY        -5.24         0.06       -0.56
+HST        1.46         0.05       -0.43
+AOS       -0.10        -0.09       -0.53
+ALLE      -2.43        -0.11       -0.14
+ADP        1.16        -0.03        0.12
+BR        -1.95        -0.01       -0.34
+CTAS      -1.66         0.01       -0.11
+CSX        1.09        -0.05       -0.11
+DE         2.43         0.06       -0.64
+EXPD       1.45        -0.05       -0.54
+FAST       2.88        -0.11       -0.41
+GD         1.70         0.05       -0.50
+HON        0.18        -0.01       -0.16
+ITW        1.39        -0.08       -0.39
+LHX       -0.03         0.13       -0.79
+LDOS       0.31         0.01       -0.43
+LMT        1.06         0.01       -0.51
+MAS       -5.15        -0.07       -0.08
+NSC       -0.51        -0.01       -0.15
+NOC        0.77         0.08       -0.27
+OTIS       0.80        -0.05       -0.41
+PAYX       0.51        -0.03       -0.03
+RTX       -0.40         0.07        0.30
+RSG       -2.03        -0.01        0.09
+ROL       -6.46        -0.01       -0.26
+SNA        2.96        -0.18       -0.23
+UNP        0.77         0.01       -0.51
+VRSK      -0.49        -0.02       -0.14
+WM        -2.45        -0.01        0.00
+BLDR      -8.88         0.01       -0.55
+EFX       -7.02        -0.02       -0.47
+HII        2.90         0.12       -0.67
+JBHT      -1.40         0.00       -0.19
+ODFL       1.29        -0.02       -0.43
+SWK       -5.24         0.07       -0.67
+UPS        3.31         0.02       -0.85
+AXON      -0.02         0.08        0.13
+GNRC      -6.12         0.00       -0.13
+PAYC       4.63         0.11       -0.28
+UAL       10.03        -0.21        0.62
+CTVA       1.72         0.17       -0.65
+DOW        1.85         0.24       -0.67
+FCX        5.25         0.14       -1.71
+IFF       -3.04         0.03       -0.73
+LYB        1.84         0.26       -0.42
+NEM       -1.68         0.19       -3.09
+PPG        1.25        -0.12       -0.73
+SW        -0.35         0.27       -0.75
+CF         1.50         0.46        0.17
+MOS        8.33         0.35       -1.22
+DD         2.03         0.07       -0.22
+IP        -0.80         0.05       -0.01
+NUE        2.67         0.00       -0.20
+STLD       3.39         0.02       -0.02
+ALB        0.62         0.15       -0.25
+ABT       -1.20        -0.06       -0.75
+ABBV      -3.64         0.03        0.10
+AMGN      -4.67         0.05       -0.35
+BDX        0.03         0.02       -0.43
+BSX       -1.27        -0.05        0.21
+BMY       -0.68        -0.08        0.16
+CAH       -1.04         0.01        0.45
+COR       -3.70        -0.05        0.08
+GILD      -3.64        -0.03       -0.24
+HCA       -2.88        -0.10       -0.36
+HSIC      -0.25        -0.01       -0.37
+INCY      -7.18         0.00        0.13
+JNJ       -3.29        -0.02       -0.28
+LH        -4.14         0.04       -0.50
+MCK       -3.76         0.02        0.69
+MDT       -2.55        -0.11       -0.51
+MRK       -1.49         0.01        0.09
+DGX       -0.33        -0.02       -0.35
+STE       -2.52        -0.08       -0.63
+SYK       -2.50        -0.16       -0.02
+UHS       -4.01        -0.17        0.12
+VRTX      -5.95         0.07       -0.47
+ZBH       -0.99        -0.15       -0.43
+ISRG      -2.22        -0.11        0.31
+LLY       -4.34         0.11        0.45
+VTRS       5.80        -0.08       -0.38
+ALGN       2.49        -0.04       -0.97
+EIX       -4.77        -0.02       -0.48
+NEE       -9.90         0.09       -0.20
+NRG       -0.19         0.14        0.92
+CEG        4.29         0.25       -0.05
+VST       -2.83         0.17        0.90
+T         -0.66         0.01       -0.30
+OMC        0.04        -0.09       -0.57
+TMUS      -0.98        -0.12       -0.22
+VZ         0.28        -0.02       -0.61
+CHTR      -1.16         0.04       -0.44
+CMCSA     -0.74         0.03       -0.78
+MTCH      -2.84         0.04       -1.31
+PSKY      -3.48         0.00       -1.40
+TKO        0.21         0.05       -0.44
+TTD       -6.11         0.23        0.70
+CTSH       0.64        -0.06       -0.53
+IBM       -1.06         0.10       -0.03
+MSI       -1.93         0.02        0.30
+ROP       -1.16        -0.05        0.04
+TDY        0.90        -0.03        0.10
+TYL       -0.38        -0.05       -0.14
+VRSN       1.24        -0.10       -0.33
+ADBE      -3.07        -0.07       -0.10
+AKAM      -0.70         0.00       -0.44
+EPAM      -1.64         0.01       -0.48
+GEN        1.26         0.11       -0.70
+QCOM       2.90         0.09       -0.92
+AMD       -0.61        -0.06        0.23
+AMAT       3.99         0.05        0.03
+APP        8.06         0.04        1.85
+ANET       1.09        -0.08        0.91
+AVGO       3.62         0.05        0.10
+CRWD       3.58         0.03        0.61
+DDOG       3.56        -0.07        0.99
+DELL       4.48         0.18        0.54
+FSLR      -7.44         0.23       -0.53
+HPE        0.93         0.16        0.31
+INTC      -2.33         0.13       -0.03
+LRCX       4.17         0.06       -0.05
+MCHP       5.69         0.10       -0.53
+MU         0.21         0.17        0.06
+MPWR      -2.29         0.09       -0.21
+NVDA       3.94        -0.12        0.47
+ON         1.39         0.18       -0.24
+ORCL      -2.65         0.14       -0.02
+PLTR       6.88        -0.04        0.24
+STX       -4.38         0.14        0.08
+SWKS       3.95         0.12       -0.53
+SMCI      -3.71         0.28        0.75
+SNPS       3.34         0.06        0.15
+TER        0.19         0.14        0.08
+WDC        0.95         0.13        0.14
+ZBRA      -2.98         0.13        0.00
+
+Les 12 actions hors secteur les plus nettes (écart de distance le plus grand) :
+                          societe                       secteur        classe
+ALB         Albemarle Corporation                     Matériaux Très risquées
+CEG          Constellation Energy    Services aux collectivités Très risquées
+VST                  Vistra Corp.    Services aux collectivités Très risquées
+SMCI                   Supermicro Technologies de l'information Très risquées
+CF                  CF Industries                     Matériaux   Pétrolières
+TSLA                  Tesla, Inc.  Consommation discrétionnaire Très risquées
+EL   Estée Lauder Companies (The)          Consommation de base Très risquées
+INTC                        Intel Technologies de l'information Très risquées
+MU              Micron Technology Technologies de l'information Très risquées
+AMD        Advanced Micro Devices Technologies de l'information Très risquées
+TTD              Trade Desk (The)     Services de communication Très risquées
+COR                       Cencora                         Santé        Calmes
+     d_propre d_secteur ecart
+ALB      2.37      6.14  3.77
+CEG      1.79      4.82  3.03
+VST      2.11      5.07  2.97
+SMCI     6.35      9.12  2.77
+CF       1.13      3.87  2.74
+TSLA     1.80      4.25  2.46
+EL       3.00      5.39  2.40
+INTC     1.35      3.76  2.40
+MU       1.05      3.42  2.37
+AMD      1.37      3.65  2.28
+TTD      3.14      5.41  2.27
+COR      1.45      3.70  2.25

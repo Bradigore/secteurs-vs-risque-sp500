@@ -1,0 +1,717 @@
+[1] 501   8
+'data.frame':	501 obs. of  9 variables:
+ $ symbole       : chr  "MMM" "AOS" "ABT" "ABBV" ...
+ $ societe       : chr  "3M" "A. O. Smith" "Abbott Laboratories" "AbbVie" ...
+ $ secteur_gics  : chr  "Industrials" "Industrials" "Health Care" "Health Care" ...
+ $ sous_industrie: chr  "Industrial Conglomerates" "Building Products" "Health Care Equipment" "Biotechnology" ...
+ $ siege         : chr  "Saint Paul, Minnesota" "Milwaukee, Wisconsin" "North Chicago, Illinois" "North Chicago, Illinois" ...
+ $ date_entree   : Date, format: "1957-03-04" "2017-07-26" ...
+ $ cik           : int  66740 91142 1800 1551152 1467373 796343 2488 874761 4977 1090872 ...
+ $ fondation     : chr  "1902" "1916" "1888" "2013 (1888)" ...
+ $ ticker        : chr  "MMM" "AOS" "ABT" "ABBV" ...
+
+Nombre de composants sur la page Wikipédia : 501 
+Séances de l'indice : 752 du 2023-01-03 au 2025-12-31 
+Taux sans risque moyen (^IRX) : 4.68 % par an
+Semaines communes : 157 
+Corrélations entre facteurs hebdomadaires :
+        marche d_taux petrole dollar
+marche    1.00  -0.03    0.12  -0.22
+d_taux   -0.03   1.00    0.29   0.25
+petrole   0.12   0.29    1.00   0.15
+dollar   -0.22   0.25    0.15   1.00
+
+--- Exclusions ----
+ ticker
+    AES
+    AVB
+   TECH
+   CTRA
+    DAY
+     EA
+   HOLX
+   KVUE
+    WBD
+    GEV
+      Q
+   SNDK
+   SOLS
+   SOLV
+   VLTO
+   GOOG
+    FOX
+    NWS
+                                                                          motif
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+ prix indisponibles (retirée de la cote en 2026, historique supprimé par Yahoo)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+        historique incomplet (entrée en bourse ou scission après le 03/01/2023)
+                       double cotation (même société que GOOGL, moins échangée)
+                        double cotation (même société que FOXA, moins échangée)
+                        double cotation (même société que NWSA, moins échangée)
+
+     double cotation historique incomplet   prix indisponibles 
+                   3                    6                    9 
+Actions conservées : 483 sur 501 
+
+Capitalisation des sociétés renommées (milliards de $) :
+ symbole_2025 symbole_actuel sous_symbole_2025 sous_symbole_actuel retenue
+           BK            BNY                NA                98.5    98.5
+          EQR           VMRK              24.6                50.9    24.6
+          MMC           MRSH                NA               102.7   102.7
+         PSKY           SKYD              11.0                32.9    11.0
+
+--- Jeu de données final ----
+[1] 483  33
+'data.frame':	483 obs. of  33 variables:
+ $ ticker             : chr  "MMM" "AOS" "ABT" "ABBV" ...
+ $ rendement          : num  20.61 6.27 6.67 16.36 1.3 ...
+ $ volatilite         : num  30.2 25.4 20 23.2 25.1 ...
+ $ beta               : num  1.012 0.751 0.308 0.318 0.838 ...
+ $ vol_idio           : num  26.1 22.8 19.5 22.7 21.6 ...
+ $ correlation_marche : num  0.504 0.445 0.232 0.206 0.504 ...
+ $ perte_max          : num  31 34.3 20.9 20.7 41 ...
+ $ asymetrie          : num  2.372 0.5322 -0.0696 -1.2322 -0.238 ...
+ $ aplatissement      : num  31.08 9.02 5.69 10.49 4.67 ...
+ $ sens_taux          : num  -1.1612 -0.0985 -1.2003 -3.6434 0.8251 ...
+ $ sens_petrole       : num  -0.0642 -0.0947 -0.0634 0.0308 -0.0594 ...
+ $ sens_dollar        : num  -0.0976 -0.5291 -0.7487 0.1013 -0.0844 ...
+ $ corr_taux          : num  -0.07703 -0.08611 -0.14699 -0.12961 -0.00924 ...
+ $ corr_petrole       : num  -0.0171 -0.0809 -0.1153 0.0204 -0.0127 ...
+ $ corr_dollar        : num  -0.1527 -0.2602 -0.3118 -0.0346 -0.1241 ...
+ $ rend_moyen_h       : num  21.84 7.62 7.65 17.18 4.53 ...
+ $ part_marche        : num  21.49 16.84 7.38 4.83 15.76 ...
+ $ part_taux          : num  -0.2299 -0.0195 -0.2377 -0.7214 0.1634 ...
+ $ part_petrole       : num  0.227 0.334 0.224 -0.109 0.21 ...
+ $ part_dollar        : num  0.162 0.877 1.241 -0.168 0.14 ...
+ $ alpha_h            : num  0.195 -10.415 -0.961 13.35 -11.737 ...
+ $ sharpe             : num  0.5265 0.0626 0.099 0.5024 -0.1349 ...
+ $ asym_sans_jour_max : num  0.1292 -0.3025 0.3544 -0.4724 0.0153 ...
+ $ aplat_sans_jour_max: num  6.52 3.12 3.63 4.49 3.64 ...
+ $ jour_max           : chr  "2024-07-26" "2023-01-31" "2025-07-17" "2024-11-11" ...
+ $ rend_jour_max      : num  22.99 13.67 -8.52 -12.57 -9.31 ...
+ $ societe            : chr  "3M" "A. O. Smith" "Abbott Laboratories" "AbbVie" ...
+ $ secteur            : Factor w/ 11 levels "Consommation de base",..: 6 6 8 8 11 11 11 4 8 7 ...
+ $ sous_industrie     : chr  "Industrial Conglomerates" "Building Products" "Health Care Equipment" "Biotechnology" ...
+ $ date_entree        : Date, format: "1957-03-04" "2017-07-26" ...
+ $ anciennete         : Factor w/ 3 levels "Avant 2013","2013-2022",..: 1 2 1 1 1 1 2 1 1 1 ...
+ $ capitalisation     : num  98.87 8.76 187.54 512.77 149.53 ...
+ $ classe_cap         : Factor w/ 3 levels "Capitalisation basse",..: 3 1 3 3 3 3 3 2 2 2 ...
+       ticker      rendement         volatilite         beta        
+ Length   :483   Min.   :-45.398   Min.   :14.72   Min.   :-0.1141  
+ N.unique :483   1st Qu.:  1.791   1st Qu.:22.90   1st Qu.: 0.5323  
+ N.blank  :  0   Median : 11.820   Median :27.38   Median : 0.8343  
+ Min.nchar:  1   Mean   : 15.766   Mean   :29.59   Mean   : 0.8719  
+ Max.nchar:  5   3rd Qu.: 23.221   3rd Qu.:33.85   3rd Qu.: 1.1623  
+                 Max.   :301.148   Max.   :95.40   Max.   : 2.6465  
+                                                                    
+    vol_idio     correlation_marche   perte_max       asymetrie        
+ Min.   :13.41   Min.   :-0.08513   Min.   :11.04   Min.   :-10.09841  
+ 1st Qu.:20.07   1st Qu.: 0.31412   1st Qu.:24.54   1st Qu.: -0.51440  
+ Median :23.79   Median : 0.46089   Median :33.45   Median : -0.06956  
+ Mean   :26.00   Mean   : 0.42892   Mean   :35.50   Mean   : -0.19220  
+ 3rd Qu.:29.64   3rd Qu.: 0.56278   3rd Qu.:43.74   3rd Qu.:  0.33643  
+ Max.   :88.48   Max.   : 0.72237   Max.   :88.65   Max.   :  3.27936  
+                                                                       
+ aplatissement        sens_taux         sens_petrole        sens_dollar     
+ Min.   :  0.3966   Min.   :-13.2170   Min.   :-0.316601   Min.   :-3.0896  
+ 1st Qu.:  4.4902   1st Qu.: -3.0175   1st Qu.:-0.047097   1st Qu.:-0.4331  
+ Median :  7.3194   Median : -0.7157   Median : 0.008511   Median :-0.1074  
+ Mean   : 10.6352   Mean   : -0.8821   Mean   : 0.032514   Mean   :-0.1442  
+ 3rd Qu.: 11.0954   3rd Qu.:  1.4600   3rd Qu.: 0.079459   3rd Qu.: 0.1570  
+ Max.   :223.6258   Max.   : 14.2216   Max.   : 0.827625   Max.   : 1.8548  
+                                                                            
+   corr_taux         corr_petrole       corr_dollar       rend_moyen_h    
+ Min.   :-0.51106   Min.   :-0.24937   Min.   :-0.5189   Min.   :-41.529  
+ 1st Qu.:-0.14530   1st Qu.:-0.03393   1st Qu.:-0.2011   1st Qu.:  4.656  
+ Median :-0.03501   Median : 0.04177   Median :-0.1304   Median : 13.710  
+ Mean   :-0.05644   Mean   : 0.05854   Mean   :-0.1316   Mean   : 16.389  
+ 3rd Qu.: 0.04470   3rd Qu.: 0.13082   3rd Qu.:-0.0675   3rd Qu.: 23.415  
+ Max.   : 0.38643   Max.   : 0.73034   Max.   : 0.1395   Max.   :172.157  
+                                                                          
+  part_marche       part_taux        part_petrole       part_dollar     
+ Min.   :-6.205   Min.   :-2.6170   Min.   :-2.92103   Min.   :-3.0738  
+ 1st Qu.: 9.503   1st Qu.:-0.5975   1st Qu.:-0.28044   1st Qu.:-0.2602  
+ Median :16.646   Median :-0.1417   Median :-0.03004   Median : 0.1780  
+ Mean   :17.185   Mean   :-0.1747   Mean   :-0.11475   Mean   : 0.2389  
+ 3rd Qu.:23.573   3rd Qu.: 0.2891   3rd Qu.: 0.16623   3rd Qu.: 0.7178  
+ Max.   :64.966   Max.   : 2.8159   Max.   : 1.11742   Max.   : 5.1201  
+                                                                        
+    alpha_h             sharpe        asym_sans_jour_max aplat_sans_jour_max
+ Min.   :-70.6735   Min.   :-1.1029   Min.   :-3.10662   Min.   : 0.2239    
+ 1st Qu.: -9.2490   1st Qu.:-0.1132   1st Qu.:-0.31199   1st Qu.: 2.9122    
+ Median : -1.1142   Median : 0.2697   Median :-0.06330   Median : 4.6033    
+ Mean   : -0.7458   Mean   : 0.3361   Mean   :-0.07831   Mean   : 5.5395    
+ 3rd Qu.:  7.2974   3rd Qu.: 0.7406   3rd Qu.: 0.14662   3rd Qu.: 6.6620    
+ Max.   :108.8119   Max.   : 3.9666   Max.   : 2.52957   Max.   :33.1433    
+                                                                            
+      jour_max   rend_jour_max           societe   
+ Length   :483   Min.   :-53.1402   Length   :483  
+ N.unique :216   1st Qu.:-11.6669   N.unique :483  
+ N.blank  :  0   Median : -4.1274   N.blank  :  0  
+ Min.nchar: 10   Mean   :  0.1681   Min.nchar:  2  
+ Max.nchar: 10   3rd Qu.: 12.5951   Max.nchar: 38  
+                 Max.   : 46.2652                  
+                                                   
+                          secteur      sous_industrie  date_entree        
+ Finance                      : 76   Length   :483    Min.   :1957-03-04  
+ Industrie                    : 76   N.unique :125    1st Qu.:1993-01-13  
+ Technologies de l'information: 68   N.blank  :  0    Median :2008-06-02  
+ Santé                        : 57   Min.nchar:  4    Mean   :2001-09-02  
+ Consommation discrétionnaire : 47   Max.nchar: 55    3rd Qu.:2017-06-28  
+ Consommation de base         : 35                    Max.   :2025-12-11  
+ (Other)                      :124                                        
+                   anciennete  capitalisation                      classe_cap 
+ Avant 2013             :299   Min.   :   5.202   Capitalisation basse  :161  
+ 2013-2022              :144   1st Qu.:  21.610   Capitalisation moyenne:161  
+ Entrée en 2023 ou après: 40   Median :  44.590   Capitalisation haute  :161  
+                               Mean   : 134.724                               
+                               3rd Qu.:  97.106                               
+                               Max.   :5131.386                               
+                                                                              
+
+Valeurs manquantes par variable :
+named numeric(0)
+
+Effectifs par secteur :
+
+         Consommation de base  Consommation discrétionnaire 
+                           35                            47 
+                      Énergie                       Finance 
+                           21                            76 
+                   Immobilier                     Industrie 
+                           30                            76 
+                    Matériaux                         Santé 
+                           25                            57 
+   Services aux collectivités     Services de communication 
+                           30                            18 
+Technologies de l'information 
+                           68 
+
+Effectifs par ancienneté :
+
+             Avant 2013               2013-2022 Entrée en 2023 ou après 
+                    299                     144                      40 
+
+Effectifs par classe de capitalisation :
+
+  Capitalisation basse Capitalisation moyenne   Capitalisation haute 
+                   161                    161                    161 
+
+Seuils des terciles de capitalisation (milliards de $) :
+33.33333% 66.66667% 
+     27.1      75.8 
+
+--- Changements de composition du 01/01/2023 au 31/12/2025 (tableau Wikipédia) ----
+Lignes de changement : 57 
+Entrées : 50  ; sorties : 50 
+Dates non lues dans le tableau complet : 0 
+
+Entrées de la période absentes de la liste figée :
+       date ajout       ajout_societe
+ 2025-12-22   CRH                 CRH
+ 2025-12-22  CVNA             Carvana
+ 2025-12-22   FIX Comfort Systems USA
+ 2024-09-30  AMTM             Amentum
+
+--- Sociétés renommées depuis 2025 (rapprochement par le CIK) ----
+ symbole_2025 symbole_actuel
+           BK            BNY
+          EQR           VMRK
+          MMC           MRSH
+         PSKY           SKYD
+
+--- Rendements journaliers supérieurs à 40 % en valeur absolue ----
+APP 2024-11-07 rendement : 46.3 % ; séance suivante : 17.6 %
+CNC 2025-07-02 rendement : -40.4 % ; séance suivante : -1.4 %
+DXCM 2024-07-26 rendement : -40.7 % ; séance suivante : 5.4 %
+FISV 2025-10-29 rendement : -44 % ; séance suivante : -7.7 %
+GL 2024-04-11 rendement : -53.1 % ; séance suivante : 20.2 %
+
+--- Indicateurs portés par un seul jour ----
+Aplatissement porté par un seul jour : 90 actions ( 18.6 % )
+Asymétrie portée par un seul jour : 151 actions ( 31.3 % )
+                            secteur asymetrie asym_sans_jour_max aplatissement
+GL                          Finance    -10.10               2.53         223.6
+FISV                        Finance     -9.53              -3.11         160.4
+CNC                           Santé     -5.13              -0.02          81.3
+EW                            Santé     -4.77               0.37          78.7
+WST                           Santé     -2.91               1.40          64.2
+PAYC                      Industrie     -3.67               0.11          61.8
+IT    Technologies de l'information     -3.30               0.58          56.2
+HII                       Industrie     -3.42              -0.83          49.4
+DXCM                          Santé     -3.37               0.05          49.2
+SNPS  Technologies de l'information     -3.17               0.28          48.5
+ADM            Consommation de base     -3.46              -0.34          44.5
+DG             Consommation de base     -2.94              -0.22          44.2
+ORCL  Technologies de l'information      2.84              -0.06          41.7
+GRMN   Consommation discrétionnaire      2.30               0.14          39.8
+ALGN                          Santé     -1.70               0.61          39.1
+SRE      Services aux collectivités     -2.75               0.08          37.6
+SBUX   Consommation discrétionnaire      1.85              -0.70          37.1
+IDXX                          Santé      3.28               1.04          36.3
+GPC    Consommation discrétionnaire     -2.49              -0.14          36.0
+BDX                           Santé     -2.66              -0.31          34.8
+TTD       Services de communication     -1.23               0.28          33.2
+VRTX                          Santé     -2.20              -0.09          32.4
+MMM                       Industrie      2.37               0.13          31.1
+AKAM  Technologies de l'information     -1.59              -0.06          28.0
+PANW  Technologies de l'information     -1.63               0.57          27.2
+KMB            Consommation de base     -2.40              -0.33          27.2
+UNH                           Santé     -2.29              -1.01          25.2
+SWKS  Technologies de l'information     -0.68               0.65          23.4
+CTVA                      Matériaux      1.20              -0.71          22.5
+AXON                      Industrie      1.87               0.70          22.2
+EPAM  Technologies de l'information     -1.86              -0.65          21.8
+JBHT                      Industrie      1.53              -0.24          21.7
+PTC   Technologies de l'information      1.10              -0.65          21.4
+PSKY      Services de communication      1.37              -0.05          21.4
+STZ            Consommation de base     -1.96              -0.34          21.4
+CRL                           Santé     -0.89               0.73          20.6
+NTAP  Technologies de l'information      0.85              -0.11          20.3
+BAX                           Santé     -2.30              -1.14          20.2
+ETR      Services aux collectivités      1.31              -0.45          20.0
+DELL  Technologies de l'information      1.25              -0.07          19.4
+TSN            Consommation de base     -1.74              -0.16          19.0
+LDOS                      Industrie     -1.26              -0.39          18.7
+APD                       Matériaux     -1.37              -0.44          18.6
+KEY                         Finance     -1.03               0.53          18.1
+NKE    Consommation discrétionnaire     -1.02              -0.01          18.0
+ZBH                           Santé     -1.81              -0.75          17.9
+WSM    Consommation discrétionnaire      1.64               0.45          17.7
+CAH                           Santé      1.31              -0.18          17.3
+REGN                          Santé     -1.28               0.00          17.1
+APP   Technologies de l'information      1.93               0.92          16.9
+NRG      Services aux collectivités      1.06              -0.31          16.6
+MOH                           Santé     -1.30              -0.57          16.6
+OTIS                      Industrie     -1.97              -0.99          16.3
+DDOG  Technologies de l'information      1.53               0.66          15.5
+EXPE   Consommation discrétionnaire      0.53               0.12          15.4
+GDDY  Technologies de l'information     -0.67               0.08          15.4
+CMG    Consommation discrétionnaire     -1.04              -0.10          15.3
+NDSN                      Industrie     -0.81               0.09          15.2
+DRI    Consommation discrétionnaire      1.45               0.28          14.9
+TRMB  Technologies de l'information      0.58              -0.57          14.9
+MCHP  Technologies de l'information      0.89              -0.29          14.8
+SJM            Consommation de base     -1.34               0.03          14.8
+LULU   Consommation discrétionnaire     -0.93              -0.41          14.4
+CRM   Technologies de l'information     -0.60               0.70          14.3
+DLTR           Consommation de base     -1.59              -0.74          14.2
+BF-B           Consommation de base     -0.96               0.14          14.1
+TKO       Services de communication      0.55              -0.05          14.0
+EME                       Industrie     -1.04              -0.24          13.8
+CEG      Services aux collectivités      0.90               0.29          13.7
+LMT                       Industrie     -1.09              -0.43          13.5
+FFIV  Technologies de l'information      0.55              -0.01          13.2
+AAPL  Technologies de l'information      0.83              -0.31          13.2
+CHTR      Services de communication     -0.51               0.12          13.1
+IBM   Technologies de l'information      0.72              -0.09          13.1
+MSCI                        Finance     -0.76              -0.21          13.1
+WAT                           Santé      0.76              -0.36          13.0
+PM             Consommation de base      0.61              -0.07          12.9
+ERIE                        Finance      0.68              -0.34          12.8
+RTX                       Industrie     -0.66              -0.24          12.6
+DAL                       Industrie      1.22               0.13          12.5
+SYF                         Finance      0.69              -0.07          12.5
+MCK                           Santé     -0.58               0.05          12.4
+RL     Consommation discrétionnaire      0.51              -0.12          12.3
+IQV                           Santé      1.24               0.38          12.2
+GEHC                          Santé     -0.61               0.04          12.2
+GEN   Technologies de l'information      0.57              -0.18          11.5
+HBAN                        Finance     -0.66               0.16          11.5
+UAL                       Industrie      1.14               0.31          11.5
+DVA                           Santé     -0.80              -0.06          11.3
+PGR                         Finance     -0.75              -0.02          11.3
+GWW                       Industrie      0.55              -0.32          11.3
+KDP            Consommation de base     -1.33              -0.57          11.1
+ADI   Technologies de l'information      0.88              -0.02          11.1
+ARE                      Immobilier     -0.98              -0.07          10.9
+AMCR                      Matériaux     -0.76              -0.05          10.9
+VRSK                      Industrie     -0.90              -0.35          10.8
+PODD                          Santé      1.03               0.26          10.7
+TPL                         Énergie      0.83              -0.05          10.7
+ABBV                          Santé     -1.23              -0.47          10.5
+NDAQ                        Finance     -0.81              -0.06          10.5
+AVGO  Technologies de l'information      0.97               0.34          10.5
+GPN                         Finance     -0.54               0.18          10.4
+TTWO      Services de communication      0.86               0.25          10.3
+PH                        Industrie      0.57               0.06          10.2
+ZBRA  Technologies de l'information     -0.65              -0.26          10.1
+BG             Consommation de base      0.96               0.34          10.1
+PWR                       Industrie     -0.44               0.47          10.0
+AFL                         Finance     -0.92              -0.42           9.8
+VST      Services aux collectivités     -0.58               0.27           9.8
+F      Consommation discrétionnaire     -0.85              -0.11           9.6
+DPZ    Consommation discrétionnaire     -0.53               0.05           9.6
+MGM    Consommation discrétionnaire      0.68               0.14           9.5
+TDY   Technologies de l'information     -0.69              -0.06           9.4
+FE       Services aux collectivités     -0.94              -0.02           9.2
+TMUS      Services de communication     -1.04              -0.36           9.2
+TFC                         Finance     -0.61               0.09           9.1
+TER   Technologies de l'information      0.58               0.17           9.1
+AOS                       Industrie      0.53              -0.30           9.0
+SCHW                        Finance     -0.51              -0.21           9.0
+ETN                       Industrie     -0.66               0.00           9.0
+ADP                       Industrie     -0.93              -0.38           8.9
+AXP                         Finance      0.61               0.03           8.8
+CMCSA     Services de communication     -0.50              -0.09           8.8
+NXPI  Technologies de l'information      0.60              -0.28           8.7
+IEX                       Industrie     -0.72              -0.21           8.7
+MTD                           Santé      0.82              -0.02           8.6
+TDG                       Industrie     -0.90              -0.33           8.6
+OKE                         Énergie     -1.31              -0.75           8.2
+NFLX      Services de communication      0.80               0.31           8.2
+ZTS                           Santé     -0.68               0.05           8.1
+APTV   Consommation discrétionnaire     -0.60               0.03           7.9
+NVDA  Technologies de l'information      0.80               0.28           7.9
+APH   Technologies de l'information     -0.56              -0.11           7.9
+MMC                         Finance     -1.26              -0.72           7.6
+WRB                         Finance     -0.64              -0.31           7.5
+MNST           Consommation de base     -0.39               0.22           7.3
+RVTY                          Santé     -0.28               0.36           7.3
+BMY                           Santé      0.56               0.14           7.3
+PPG                       Matériaux      0.47              -0.25           7.1
+ES       Services aux collectivités     -0.88              -0.27           7.0
+CLX            Consommation de base      0.72               0.36           6.9
+LHX                       Industrie      0.62               0.14           6.9
+NUE                       Matériaux      0.51               0.01           6.9
+DHI    Consommation discrétionnaire      0.77               0.13           6.9
+PAYX                      Industrie     -0.59              -0.20           6.7
+BALL                      Matériaux      0.64               0.06           6.6
+IR                        Industrie     -0.60              -0.28           6.6
+L                           Finance     -0.54               0.07           6.5
+TROW                        Finance      0.54               0.07           5.5
+GM     Consommation discrétionnaire      0.55               0.16           5.5
+WYNN   Consommation discrétionnaire      0.58               0.22           5.2
+MPC                         Énergie     -0.55              -0.20           5.0
+PCG      Services aux collectivités     -0.69              -0.25           5.0
+CTSH  Technologies de l'information      0.50               0.18           4.9
+HSY            Consommation de base      0.51               0.01           4.7
+MAS                       Industrie      0.60               0.29           4.6
+BLDR                      Industrie     -0.18               0.27           4.4
+VLO                         Énergie     -0.36               0.07           4.3
+AVY                       Matériaux      0.49               0.09           4.3
+LRCX  Technologies de l'information      0.12              -0.25           3.9
+MAR    Consommation discrétionnaire      0.21              -0.17           3.8
+AEE      Services aux collectivités     -0.54              -0.21           3.8
+BX                          Finance      0.10              -0.29           3.7
+CCI                      Immobilier      0.38               0.04           3.3
+EXC      Services aux collectivités     -0.51              -0.24           3.1
+HLT    Consommation discrétionnaire      0.16              -0.11           2.3
+      aplat_sans_jour_max   jour_max rend_jour_max
+GL                   27.2 2024-04-11         -53.1
+FISV                 31.9 2025-10-29         -44.0
+CNC                   4.3 2025-07-02         -40.4
+EW                    4.9 2024-07-25         -31.3
+WST                  20.9 2025-02-13         -38.2
+PAYC                 17.9 2023-11-01         -38.5
+IT                   10.0 2025-08-05         -27.6
+HII                  21.8 2024-10-31         -26.2
+DXCM                  5.8 2024-07-26         -40.7
+SNPS                  6.0 2025-09-10         -35.8
+ADM                   2.9 2024-01-22         -24.2
+DG                   14.8 2024-08-29         -32.1
+ORCL                  8.1 2025-09-10          35.9
+GRMN                 21.5 2024-10-30          23.2
+ALGN                 21.3 2025-07-31         -36.6
+SRE                   3.6 2025-02-25         -19.0
+SBUX                 14.0 2024-08-13          24.5
+IDXX                  8.2 2025-08-04          27.5
+GPC                  11.6 2024-10-22         -21.0
+BDX                   8.4 2025-05-01         -18.1
+TTD                  25.3 2025-08-08         -38.6
+VRTX                 11.9 2025-08-05         -20.6
+MMM                   6.5 2024-07-26          23.0
+AKAM                 16.7 2025-02-21         -21.7
+PANW                  5.7 2024-02-21         -28.4
+KMB                   3.6 2025-11-03         -14.6
+UNH                  13.7 2025-04-17         -22.4
+SWKS                 15.6 2025-02-06         -24.7
+CTVA                  5.2 2024-02-01          18.9
+AXON                 12.8 2024-11-08          28.7
+EPAM                 11.8 2024-05-09         -27.0
+JBHT                  4.7 2025-10-16          22.1
+PTC                   6.5 2025-07-09          17.6
+PSKY                  9.9 2025-08-13          36.7
+STZ                   4.7 2025-01-10         -17.1
+CRL                   7.7 2025-04-10         -28.1
+NTAP                 15.2 2024-03-01          18.2
+BAX                   8.8 2025-07-31         -22.4
+ETR                   3.4 2024-10-31          15.2
+DELL                  9.0 2024-03-01          31.6
+TSN                   3.0 2023-05-08         -16.4
+LDOS                 13.4 2023-05-02         -14.5
+APD                  12.4 2024-02-05         -15.6
+KEY                   4.6 2023-03-13         -27.3
+NKE                  11.3 2024-06-28         -20.0
+ZBH                   8.8 2025-11-05         -15.1
+WSM                   7.2 2024-11-20          27.5
+CAH                   3.6 2025-10-30          15.4
+REGN                  6.4 2025-05-30         -19.0
+APP                   7.7 2024-11-07          46.3
+NRG                   5.2 2025-05-12          26.2
+MOH                  12.2 2025-07-02         -22.0
+OTIS                  7.2 2025-07-23         -12.4
+DDOG                  8.7 2023-11-07          28.5
+EXPE                 14.5 2023-11-03          18.8
+GDDY                 11.6 2025-02-14         -14.3
+CMG                   8.8 2025-10-30         -18.2
+NDSN                  9.6 2023-02-21         -13.9
+DRI                   4.4 2024-12-19          14.7
+TRMB                  7.0 2024-11-06          17.9
+MCHP                  5.6 2025-04-09          27.1
+SJM                   1.7 2025-06-10         -15.6
+LULU                 12.0 2025-06-06         -19.8
+CRM                   4.3 2024-05-30         -19.7
+DLTR                  7.2 2024-09-04         -22.2
+BF-B                  5.5 2025-06-05         -17.9
+TKO                  11.3 2023-01-06          17.0
+EME                   8.5 2025-01-27         -19.1
+CEG                  10.5 2025-01-10          25.2
+LMT                   9.5 2025-07-22         -10.8
+FFIV                 10.8 2024-07-30          13.0
+AAPL                  4.2 2025-04-09          15.3
+CHTR                 10.1 2025-07-25         -18.5
+IBM                   8.0 2025-01-30          13.0
+MSCI                 10.4 2023-04-25         -13.5
+WAT                   4.4 2024-11-01          19.8
+PM                    9.3 2025-02-06          10.9
+ERIE                  5.6 2023-08-02          17.0
+RTX                  11.1 2023-07-25         -10.2
+DAL                   3.1 2025-04-09          23.4
+SYF                   7.8 2024-11-06          18.8
+MCK                   9.2 2024-08-08         -11.3
+RL                    9.2 2024-02-08          16.8
+IQV                   5.4 2025-07-22          17.9
+GEHC                  8.7 2025-04-04         -16.0
+GEN                   7.0 2024-05-10          15.3
+HBAN                  6.1 2023-03-13         -16.8
+UAL                   5.0 2025-04-09          26.1
+DVA                   6.5 2023-10-11         -16.9
+PGR                   6.7 2023-07-13         -13.1
+GWW                   5.5 2023-02-02          13.0
+KDP                   5.1 2025-08-25         -11.5
+ADI                   4.3 2025-04-09          18.4
+ARE                   3.8 2025-10-28         -19.2
+AMCR                  6.4 2025-08-14         -11.9
+VRSK                  7.6 2025-10-29         -10.4
+PODD                  5.0 2025-05-09          20.9
+TPL                   4.1 2024-06-10          24.3
+ABBV                  4.5 2024-11-11         -12.6
+NDAQ                  5.3 2023-06-12         -11.8
+AVGO                  6.3 2024-12-13          24.4
+GPN                   6.0 2025-04-17         -17.4
+TTWO                  6.4 2025-02-07          14.0
+PH                    7.6 2025-04-09          13.4
+ZBRA                  8.5 2023-08-01         -17.3
+BG                    6.0 2023-03-14          14.5
+PWR                   3.6 2025-01-27         -18.3
+AFL                   7.0 2024-02-01          -9.7
+VST                   3.9 2025-01-27         -28.3
+F                     4.3 2024-07-25         -18.4
+DPZ                   6.3 2024-07-18         -13.6
+MGM                   6.5 2025-02-13          17.5
+TDY                   5.4 2024-04-24         -10.9
+FE                    1.6 2025-02-27         -10.5
+TMUS                  4.1 2025-04-25         -11.2
+TFC                   4.6 2023-03-13         -17.0
+TER                   7.2 2025-10-29          20.5
+AOS                   3.1 2023-01-31          13.7
+SCHW                  7.9 2023-03-09         -12.8
+ETN                   4.7 2025-01-27         -15.6
+ADP                   5.4 2023-10-25          -9.2
+AXP                   5.4 2025-04-09          13.4
+CMCSA                 6.8 2025-01-30         -11.0
+NXPI                  2.0 2025-04-09          21.1
+IEX                   5.7 2025-07-30         -11.3
+MTD                   2.1 2024-05-10          17.0
+TDG                   4.7 2025-08-05         -11.9
+OKE                   3.9 2025-04-04         -12.8
+NFLX                  5.3 2023-10-19          16.1
+ZTS                   2.9 2025-11-04         -13.8
+APTV                  3.8 2024-10-31         -17.7
+NVDA                  4.7 2023-05-25          24.4
+APH                   5.5 2025-01-27         -12.6
+MMC                   3.5 2025-10-16          -8.5
+WRB                   6.0 2023-04-21          -9.2
+MNST                  3.6 2024-08-08         -10.9
+RVTY                  3.4 2023-10-30         -16.1
+BMY                   5.1 2024-07-26          11.4
+PPG                   2.1 2025-04-09          12.5
+ES                    2.6 2025-11-19         -12.4
+CLX                   5.0 2023-02-03           9.8
+LHX                   4.1 2023-10-09          10.0
+NUE                   3.9 2024-11-06          16.0
+DHI                   2.1 2025-07-22          17.0
+PAYX                  4.6 2025-06-25          -9.4
+BALL                  2.8 2023-05-04          13.4
+IR                    5.1 2025-08-01         -11.4
+L                     2.5 2025-04-04          -8.8
+TROW                  2.6 2025-04-09          12.3
+GM                    3.3 2025-10-21          14.9
+WYNN                  3.2 2025-04-09          14.7
+MPC                   3.1 2025-04-03         -13.1
+PCG                   2.2 2025-01-10         -10.8
+CTSH                  3.3 2025-04-09           9.7
+HSY                   1.4 2024-12-09          10.8
+MAS                   3.0 2025-05-12          11.4
+BLDR                  1.9 2024-05-07         -19.0
+VLO                   1.7 2025-04-03         -14.5
+AVY                   1.8 2025-10-22           9.5
+LRCX                  1.9 2025-04-09          18.0
+MAR                   1.7 2025-04-09          10.5
+AEE                   1.9 2023-12-14          -7.7
+BX                    1.6 2025-04-09          14.4
+CCI                   1.4 2025-03-14          10.4
+EXC                   1.5 2023-12-14          -7.6
+HLT                   1.0 2025-04-09           8.6
+
+Répartition par secteur des actions à aplatissement porté par un seul jour :
+
+         Consommation de base  Consommation discrétionnaire 
+                           10                             9 
+                      Énergie                       Finance 
+                            3                             8 
+                   Immobilier                     Industrie 
+                            2                            11 
+                    Matériaux                         Santé 
+                            4                            19 
+   Services aux collectivités     Services de communication 
+                            8                             2 
+Technologies de l'information 
+                           14 
+
+Actions dont l'asymétrie OU l'aplatissement est porté par un seul jour : 166 ( 34.4 % ) ; les deux à la fois : 75 
+Répartition par secteur (asymétrie ou aplatissement) :
+
+         Consommation de base  Consommation discrétionnaire 
+                           14                            19 
+                      Énergie                       Finance 
+                            4                            19 
+                   Immobilier                     Industrie 
+                            2                            27 
+                    Matériaux                         Santé 
+                            7                            26 
+   Services aux collectivités     Services de communication 
+                           10                             8 
+Technologies de l'information 
+                           30 
+
+--- Matrice des corrélations (Pearson) ----
+                   rendement volatilite beta vol_idio correlation_marche
+rendement               1.00       0.39 0.50     0.29               0.33
+volatilite              0.39       1.00 0.78     0.97               0.27
+beta                    0.50       0.78 1.00     0.59               0.79
+vol_idio                0.29       0.97 0.59     1.00               0.04
+correlation_marche      0.33       0.27 0.79     0.04               1.00
+perte_max              -0.15       0.74 0.45     0.76               0.05
+asymetrie               0.33       0.05 0.23    -0.02               0.24
+aplatissement          -0.09       0.22 0.01     0.27              -0.10
+sens_taux               0.27       0.23 0.36     0.14               0.35
+sens_petrole           -0.06       0.19 0.15     0.20               0.07
+sens_dollar             0.48       0.06 0.27    -0.03               0.32
+sharpe                  0.90       0.18 0.39     0.07               0.38
+                   perte_max asymetrie aplatissement sens_taux sens_petrole
+rendement              -0.15      0.33         -0.09      0.27        -0.06
+volatilite              0.74      0.05          0.22      0.23         0.19
+beta                    0.45      0.23          0.01      0.36         0.15
+vol_idio                0.76     -0.02          0.27      0.14         0.20
+correlation_marche      0.05      0.24         -0.10      0.35         0.07
+perte_max               1.00     -0.24          0.33      0.12         0.22
+asymetrie              -0.24      1.00         -0.66      0.00        -0.02
+aplatissement           0.33     -0.66          1.00      0.10        -0.02
+sens_taux               0.12      0.00          0.10      1.00         0.08
+sens_petrole            0.22     -0.02         -0.02      0.08         1.00
+sens_dollar            -0.21      0.16         -0.08      0.17         0.03
+sharpe                 -0.35      0.34         -0.12      0.26        -0.09
+                   sens_dollar sharpe
+rendement                 0.48   0.90
+volatilite                0.06   0.18
+beta                      0.27   0.39
+vol_idio                 -0.03   0.07
+correlation_marche        0.32   0.38
+perte_max                -0.21  -0.35
+asymetrie                 0.16   0.34
+aplatissement            -0.08  -0.12
+sens_taux                 0.17   0.26
+sens_petrole              0.03  -0.09
+sens_dollar               1.00   0.51
+sharpe                    0.51   1.00
+
+Paires dont |r| > 0,8 :
+        var1     var2    r
+1 volatilite vol_idio 0.97
+2  rendement   sharpe 0.90
+
+--- Matrice des corrélations des 6 variables actives ----
+             beta vol_idio perte_max sens_taux sens_petrole sens_dollar
+beta         1.00     0.59      0.45      0.36         0.15        0.27
+vol_idio     0.59     1.00      0.76      0.14         0.20       -0.03
+perte_max    0.45     0.76      1.00      0.12         0.22       -0.21
+sens_taux    0.36     0.14      0.12      1.00         0.08        0.17
+sens_petrole 0.15     0.20      0.22      0.08         1.00        0.03
+sens_dollar  0.27    -0.03     -0.21      0.17         0.03        1.00
+Plus forte corrélation en valeur absolue : 0.76 
+
+--- Matrice avec les ANCIENNES sensibilités (corrélations simples) ----
+             beta vol_idio perte_max corr_taux corr_petrole corr_dollar
+beta         1.00     0.59      0.45      0.44         0.36        0.19
+vol_idio     0.59     1.00      0.76      0.23         0.20        0.11
+perte_max    0.45     0.76      1.00      0.20         0.19       -0.03
+corr_taux    0.44     0.23      0.20      1.00         0.66        0.59
+corr_petrole 0.36     0.20      0.19      0.66         1.00        0.51
+corr_dollar  0.19     0.11     -0.03      0.59         0.51        1.00
+
+--- Matrice avec les NOUVELLES sensibilités (régression multifactorielle) ----
+             beta vol_idio perte_max sens_taux sens_petrole sens_dollar
+beta         1.00     0.59      0.45      0.36         0.15        0.27
+vol_idio     0.59     1.00      0.76      0.14         0.20       -0.03
+perte_max    0.45     0.76      1.00      0.12         0.22       -0.21
+sens_taux    0.36     0.14      0.12      1.00         0.08        0.17
+sens_petrole 0.15     0.20      0.22      0.08         1.00        0.03
+sens_dollar  0.27    -0.03     -0.21      0.17         0.03        1.00
+
+Corrélation entre ancienne et nouvelle version de chaque sensibilité :
+   taux petrole  dollar 
+   0.90    0.90    0.81 
+
+Rapport de corrélation eta2 avec le secteur (ancienne / nouvelle version) :
+         taux petrole dollar
+ancienne 0.50    0.60   0.30
+nouvelle 0.36    0.58   0.19
+
+Moyennes des nouvelles sensibilités par secteur :
+                       secteur sens_taux sens_petrole sens_dollar  beta
+                    Immobilier    -6.713        0.070      -0.275 0.716
+    Services aux collectivités    -4.861        0.005      -0.124 0.417
+                         Santé    -2.080       -0.026      -0.438 0.631
+          Consommation de base    -1.687       -0.031      -0.438 0.313
+  Consommation discrétionnaire    -1.680       -0.019      -0.075 1.011
+     Services de communication    -0.185       -0.007      -0.288 0.851
+                     Matériaux     0.114        0.079      -0.536 0.890
+                       Finance     0.560        0.033       0.101 0.957
+                       Énergie     0.631        0.508       0.108 0.826
+ Technologies de l'information     0.808        0.048       0.046 1.389
+                     Industrie     0.888       -0.019      -0.109 0.928
+
+Banques (sous-industries « Diversified Banks » et « Regional Banks ») : 13 actions
+               sens_taux sens_petrole sens_dollar
+banques            0.638        0.107       0.310
+autres_finance     0.544        0.018       0.058
+ensemble          -0.882        0.033      -0.144
+
+Volatilité annualisée de l'indice : 15.07 %
+Écart maximal à la relation sigma^2 = beta^2 sigma_m^2 + sigma_eps^2 : 5.55e-16 
+
+Fichiers enregistrés : donnees/traitees/actions.csv ( 483 lignes ), rendements_journaliers.rds ( 751 x 483 )

@@ -1,0 +1,177 @@
+[1] 483  34
+[1] 483  13
+      beta             vol_idio         perte_max         sens_taux       
+ Min.   :-2.07007   Min.   :-1.4660   Min.   :-1.7606   Min.   :-3.37134  
+ 1st Qu.:-0.71295   1st Qu.:-0.6908   1st Qu.:-0.7887   1st Qu.:-0.58363  
+ Median :-0.07888   Median :-0.2576   Median :-0.1476   Median : 0.04547  
+ Mean   : 0.00000   Mean   : 0.0000   Mean   : 0.0000   Mean   : 0.00000  
+ 3rd Qu.: 0.60972   3rd Qu.: 0.4235   3rd Qu.: 0.5934   3rd Qu.: 0.64015  
+ Max.   : 3.72579   Max.   : 7.2739   Max.   : 3.8277   Max.   : 4.12812  
+  sens_petrole      sens_dollar      
+ Min.   :-2.4739   Min.   :-6.16104  
+ 1st Qu.:-0.5641   1st Qu.:-0.60450  
+ Median :-0.1701   Median : 0.07682  
+ Mean   : 0.0000   Mean   : 0.00000  
+ 3rd Qu.: 0.3327   3rd Qu.: 0.62994  
+ Max.   : 5.6342   Max.   : 4.18131  
+
+--- Valeurs propres et inertie ----
+       eigenvalue percentage of variance cumulative percentage of variance
+comp 1      2.390                 39.828                            39.828
+comp 2      1.327                 22.114                            61.942
+comp 3      0.924                 15.395                            77.337
+comp 4      0.795                 13.254                            90.590
+comp 5      0.360                  5.996                            96.586
+comp 6      0.205                  3.414                           100.000
+Critère de Kaiser (valeur propre > 1) : 2 axes
+
+--- Variables actives : corrélations avec les axes ----
+             Dim.1  Dim.2  Dim.3  Dim.4
+beta         0.800  0.333 -0.150  0.127
+vol_idio     0.884 -0.217 -0.123  0.181
+perte_max    0.823 -0.410 -0.086  0.024
+sens_taux    0.396  0.550 -0.109 -0.715
+sens_petrole 0.363 -0.032  0.926 -0.085
+sens_dollar  0.068  0.835  0.093  0.476
+
+--- Variables actives : cos2 ----
+             Dim.1 Dim.2 Dim.3 Dim.4
+beta         0.639 0.111 0.022 0.016
+vol_idio     0.781 0.047 0.015 0.033
+perte_max    0.677 0.168 0.007 0.001
+sens_taux    0.157 0.303 0.012 0.512
+sens_petrole 0.131 0.001 0.858 0.007
+sens_dollar  0.005 0.697 0.009 0.227
+
+--- Variables actives : contributions (%) ; contribution moyenne = 100/6 = 16.67 ----
+             Dim.1 Dim.2 Dim.3 Dim.4
+beta         26.75  8.37  2.43  2.04
+vol_idio     32.67  3.55  1.64  4.12
+perte_max    28.34 12.66  0.79  0.07
+sens_taux     6.55 22.80  1.29 64.35
+sens_petrole  5.50  0.08 92.92  0.91
+sens_dollar   0.19 52.53  0.93 28.51
+
+Contribution cumulée de bêta, vol. idio. et perte max à l'axe 1 (%) : 87.8 
+
+--- Qualité de représentation des variables sur les 3 premiers axes (cos2 cumulé) ----
+        beta     vol_idio    perte_max    sens_taux sens_petrole  sens_dollar 
+       0.773        0.843        0.852        0.471        0.991        0.710 
+
+--- Variables supplémentaires : corrélations avec les axes ----
+                    Dim.1  Dim.2  Dim.3  Dim.4
+rendement           0.273  0.534 -0.149  0.194
+sharpe              0.079  0.624 -0.109  0.149
+volatilite          0.941 -0.067 -0.151  0.174
+correlation_marche  0.375  0.520 -0.075  0.003
+asymetrie          -0.013  0.235 -0.019  0.119
+aplatissement       0.228 -0.149 -0.112 -0.060
+
+--- Barycentres des secteurs (coordonnées) ----
+                               Dim.1  Dim.2  Dim.3  Dim.4
+Consommation de base          -0.843 -0.898 -0.271 -0.324
+Consommation discrétionnaire   0.196  0.024 -0.395  0.381
+Énergie                        1.054  0.376  3.236 -0.342
+Finance                       -0.053  0.744  0.033 -0.075
+Immobilier                    -0.961 -0.859  0.549  0.962
+Industrie                     -0.204  0.480 -0.356 -0.362
+Matériaux                      0.271 -0.543  0.180 -0.664
+Santé                         -0.161 -0.899 -0.400 -0.043
+Services aux collectivités    -1.447 -0.434  0.209  0.661
+Services de communication      0.193 -0.224 -0.369 -0.216
+Technologies de l'information  1.308  0.545 -0.193  0.119
+
+--- Valeurs-test des secteurs (|v| > 2 : barycentre significativement loin de 0) ----
+                              Dim.1 Dim.2 Dim.3 Dim.4
+Consommation de base          -3.35 -4.78 -1.73 -2.23
+Consommation discrétionnaire   0.91  0.15 -2.96  3.08
+Énergie                        3.19  1.53 15.76 -1.80
+Finance                       -0.32  6.12  0.32 -0.80
+Immobilier                    -3.51 -4.22  3.23  6.09
+Industrie                     -1.25  3.95 -3.51 -3.85
+Matériaux                      0.90 -2.42  0.96 -3.82
+Santé                         -0.84 -6.27 -3.35 -0.39
+Services aux collectivités    -5.29 -2.13  1.23  4.19
+Services de communication      0.54 -0.84 -1.66 -1.05
+Technologies de l'information  7.52  4.21 -1.78  1.19
+
+--- eta^2 entre les coordonnées sur chaque axe et le secteur ----
+[1] 0.229 0.301 0.593 0.201
+Part de la variance des coordonnées à l'intérieur des secteurs (1 - eta^2) : 0.771 0.699 0.407 0.799 
+
+--- Contributions des individus ; contribution moyenne = 100/n = 0.207 % ----
+Axe 1 : 5 plus fortes contributions (%)
+SMCI  APP COIN  ALB MRNA 
+5.51 2.95 2.16 1.81 1.73 
+  part cumulée des 5 premières : 14.2 % ; actions à plus de 10 fois la moyenne : 3 
+Axe 2 : 5 plus fortes contributions (%)
+ NEM MRNA   DG  APP PSKY 
+4.23 3.57 3.39 2.00 1.96 
+  part cumulée des 5 premières : 15.1 % ; actions à plus de 10 fois la moyenne : 3 
+Axe 3 : 5 plus fortes contributions (%)
+ HAL  APA FANG  DVN  EOG 
+5.18 5.05 4.89 4.40 3.94 
+  part cumulée des 5 premières : 23.5 % ; actions à plus de 10 fois la moyenne : 14 
+Axe 4 : 5 plus fortes contributions (%)
+MRNA SMCI  MOS  NEM  TTD 
+3.15 3.14 2.70 2.44 2.23 
+  part cumulée des 5 premières : 13.7 % ; actions à plus de 10 fois la moyenne : 5 
+
+--- Qualité de représentation dans le plan 1-2 (cos2 cumulé) ----
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.006   0.430   0.641   0.603   0.812   0.984 
+
+--- Contrôle : ACP refaite avec les actions influentes des axes 1 et 2 en ind.sup ----
+Seuil : 10 x 100/n = 2.07 % ; actions concernées :
+            societe Dim.1 Dim.2 Dim.3
+APP        AppLovin  2.95  2.00  0.23
+COIN       Coinbase  2.16  0.56  3.33
+SMCI     Supermicro  5.51  0.10  0.01
+DG   Dollar General  0.15  3.39  0.00
+MRNA        Moderna  1.73  3.57  1.43
+NEM         Newmont  0.03  4.23  0.03
+
+Valeurs propres et inertie cumulée, avec et sans ces actions :
+       vp_toutes vp_sans cumul_toutes cumul_sans
+comp 1     2.390   2.403       39.828     40.048
+comp 2     1.327   1.340       61.942     62.376
+comp 3     0.924   0.903       77.337     77.420
+comp 4     0.795   0.775       90.590     90.342
+comp 5     0.360   0.377       96.586     96.621
+comp 6     0.205   0.203      100.000    100.000
+
+Corrélations des variables actives avec les 3 axes, sans ces actions :
+             Dim.1  Dim.2  Dim.3
+beta         0.792  0.332 -0.147
+vol_idio     0.881 -0.234 -0.122
+perte_max    0.818 -0.414 -0.125
+sens_taux    0.402  0.570 -0.118
+sens_petrole 0.400 -0.061  0.908
+sens_dollar  0.094  0.821  0.111
+
+Corrélation entre les coordonnées des 477 autres actions dans les deux ACP (axe par axe, en valeur absolue) :
+[1] 0.9998 0.9991 0.9970
+
+--- Axe 2 et rendement : décomposition du rendement moyen hebdomadaire annualisé (%) ----
+Écart maximal à l'identité rend_moyen = alpha + somme des parts : 5.07e-13 
+Moyenne (sur les 483 actions) de chaque morceau :
+ rend_moyen_h   part_marche     part_taux  part_petrole   part_dollar 
+        16.39         17.19         -0.17         -0.11          0.24 
+      alpha_h part_facteurs 
+        -0.75         -0.05 
+Écart-type de chaque morceau :
+ rend_moyen_h   part_marche     part_taux  part_petrole   part_dollar 
+        20.82         10.35          0.72          0.50          0.79 
+      alpha_h part_facteurs 
+        16.33          1.09 
+Corrélation entre le rendement annualisé (géométrique) et le rendement moyen hebdomadaire annualisé : 0.969 
+
+Corrélation des coordonnées sur les axes 1 et 2 avec chaque morceau :
+     rend_moyen_h part_marche part_taux part_petrole part_dollar alpha_h
+axe1        0.337       0.729     0.396       -0.363      -0.068  -0.035
+axe2        0.542       0.390     0.550        0.032      -0.835   0.459
+     part_facteurs
+axe1         0.048
+axe2        -0.228
+
+Part de l'inertie de l'axe 3 apportée par les actions de l'énergie (%) : 54.8 

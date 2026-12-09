@@ -1,0 +1,92 @@
+
+--- Bêta : valeurs au-delà des moustaches ---
+                      societe                       secteur     beta
+COIN                 Coinbase                       Finance 2.646547
+HOOD        Robinhood Markets                       Finance 2.438304
+SMCI               Supermicro Technologies de l'information 2.366885
+MPWR Monolithic Power Systems Technologies de l'information 2.338524
+PLTR    Palantir Technologies Technologies de l'information 2.338126
+TSLA              Tesla, Inc.  Consommation discrétionnaire 2.321269
+APP                  AppLovin Technologies de l'information 2.227386
+NVDA                   Nvidia Technologies de l'information 2.147525
+
+--- Volatilité idiosyncratique (%) : valeurs au-delà des moustaches ---
+                            societe                       secteur vol_idio
+SMCI                     Supermicro Technologies de l'information 88.48158
+COIN                       Coinbase                       Finance 73.24374
+APP                        AppLovin Technologies de l'information 66.77543
+PLTR          Palantir Technologies Technologies de l'information 56.85942
+MRNA                        Moderna                         Santé 55.38710
+PSKY Paramount Skydance Corporation     Services de communication 55.30134
+FSLR                    First Solar Technologies de l'information 53.51389
+TTD                Trade Desk (The)     Services de communication 53.43894
+HOOD              Robinhood Markets                       Finance 49.92803
+ALB           Albemarle Corporation                     Matériaux 49.25520
+TSLA                    Tesla, Inc.  Consommation discrétionnaire 48.81674
+VST                    Vistra Corp.    Services aux collectivités 46.57649
+INTC                          Intel Technologies de l'information 45.98231
+DXCM                         Dexcom                         Santé 45.16514
+
+--- Perte maximale (%) : valeurs au-delà des moustaches ---
+                          societe                       secteur perte_max
+MRNA                      Moderna                         Santé  88.65090
+SMCI                   Supermicro Technologies de l'information  84.84096
+ALB         Albemarle Corporation                     Matériaux  81.97868
+EL   Estée Lauder Companies (The)          Consommation de base  81.40212
+FISV                       Fiserv                       Finance  74.86438
+TTD              Trade Desk (The)     Services de communication  74.05921
+
+--- Sensibilité au taux 10 ans (% par point) : valeurs au-delà des moustaches ---
+                             societe                      secteur  sens_taux
+IBKR             Interactive Brokers                      Finance  14.221599
+UAL         United Airlines Holdings                    Industrie  10.031608
+APO         Apollo Global Management                      Finance   9.580470
+MOS             Mosaic Company (The)                    Matériaux   8.327618
+ARE  Alexandria Real Estate Equities                   Immobilier  -9.836111
+NEE                   NextEra Energy   Services aux collectivités  -9.904462
+PSA                   Public Storage                   Immobilier -10.207138
+SBAC              SBA Communications                   Immobilier -10.410502
+PHM                       PulteGroup Consommation discrétionnaire -10.920102
+LEN                           Lennar Consommation discrétionnaire -11.151605
+CRL       Charles River Laboratories                        Santé -11.430350
+CCI                     Crown Castle                   Immobilier -12.263132
+DHI                     D. R. Horton Consommation discrétionnaire -12.635889
+AMT                   American Tower                   Immobilier -13.216993
+
+--- Sensibilité au pétrole : valeurs au-delà des moustaches ---
+                            societe                       secteur sens_petrole
+APA                 APA Corporation                       Énergie    0.8276253
+HAL                     Halliburton                       Énergie    0.8044921
+FANG             Diamondback Energy                       Énergie    0.7290661
+DVN                    Devon Energy                       Énergie    0.7114904
+SLB                    Schlumberger                       Énergie    0.6637027
+EOG                   EOG Resources                       Énergie    0.6288466
+OXY            Occidental Petroleum                       Énergie    0.6170793
+COP                  ConocoPhillips                       Énergie    0.6008611
+TPL  Texas Pacific Land Corporation                       Énergie    0.5541108
+TRGP                Targa Resources                       Énergie    0.5156362
+VLO                   Valero Energy                       Énergie    0.5072171
+XOM                      ExxonMobil                       Énergie    0.4968658
+PSX                     Phillips 66                       Énergie    0.4810287
+MPC              Marathon Petroleum                       Énergie    0.4748933
+CF                    CF Industries                     Matériaux    0.4626078
+OKE                           Oneok                       Énergie    0.4004754
+BKR                    Baker Hughes                       Énergie    0.3759280
+MOS            Mosaic Company (The)                     Matériaux    0.3504720
+CVX             Chevron Corporation                       Énergie    0.3502808
+BXP                       BXP, Inc.                    Immobilier    0.3220654
+EXE                   Expand Energy                       Énergie    0.3187868
+EQT                 EQT Corporation                       Énergie    0.2857506
+SMCI                     Supermicro Technologies de l'information    0.2816945
+COIN                       Coinbase                       Finance   -0.3166013
+
+--- Sensibilité au dollar : valeurs au-delà des moustaches ---
+                            societe                       secteur sens_dollar
+APP                        AppLovin Technologies de l'information    1.854792
+UNH              UnitedHealth Group                         Santé   -1.327382
+PSKY Paramount Skydance Corporation     Services de communication   -1.398505
+BAX            Baxter International                         Santé   -1.587402
+FCX                Freeport-McMoRan                     Matériaux   -1.706380
+DG                   Dollar General          Consommation de base   -2.014529
+MRNA                        Moderna                         Santé   -2.755428
+NEM                         Newmont                     Matériaux   -3.089550

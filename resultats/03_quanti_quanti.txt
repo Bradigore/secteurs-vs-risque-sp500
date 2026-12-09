@@ -1,0 +1,189 @@
+[1] 483  34
+
+--- Matrice des corrélations (12 variables) ----
+                   beta vol_idio perte_max sens_taux sens_petrole sens_dollar
+beta               1.00     0.59      0.45      0.36         0.15        0.27
+vol_idio           0.59     1.00      0.76      0.14         0.20       -0.03
+perte_max          0.45     0.76      1.00      0.12         0.22       -0.21
+sens_taux          0.36     0.14      0.12      1.00         0.08        0.17
+sens_petrole       0.15     0.20      0.22      0.08         1.00        0.03
+sens_dollar        0.27    -0.03     -0.21      0.17         0.03        1.00
+rendement          0.50     0.29     -0.15      0.27        -0.06        0.48
+sharpe             0.39     0.07     -0.35      0.26        -0.09        0.51
+volatilite         0.78     0.97      0.74      0.23         0.19        0.06
+correlation_marche 0.79     0.04      0.05      0.35         0.07        0.32
+asymetrie          0.23    -0.02     -0.24      0.00        -0.02        0.16
+aplatissement      0.01     0.27      0.33      0.10        -0.02       -0.08
+                   rendement sharpe volatilite correlation_marche asymetrie
+beta                    0.50   0.39       0.78               0.79      0.23
+vol_idio                0.29   0.07       0.97               0.04     -0.02
+perte_max              -0.15  -0.35       0.74               0.05     -0.24
+sens_taux               0.27   0.26       0.23               0.35      0.00
+sens_petrole           -0.06  -0.09       0.19               0.07     -0.02
+sens_dollar             0.48   0.51       0.06               0.32      0.16
+rendement               1.00   0.90       0.39               0.33      0.33
+sharpe                  0.90   1.00       0.18               0.38      0.34
+volatilite              0.39   0.18       1.00               0.27      0.05
+correlation_marche      0.33   0.38       0.27               1.00      0.24
+asymetrie               0.33   0.34       0.05               0.24      1.00
+aplatissement          -0.09  -0.12       0.22              -0.10     -0.66
+                   aplatissement
+beta                        0.01
+vol_idio                    0.27
+perte_max                   0.33
+sens_taux                   0.10
+sens_petrole               -0.02
+sens_dollar                -0.08
+rendement                  -0.09
+sharpe                     -0.12
+volatilite                  0.22
+correlation_marche         -0.10
+asymetrie                  -0.66
+aplatissement               1.00
+
+--- Paires de variables corrélées à plus de 0,8 en valeur absolue ----
+      var1       var2    r
+ rendement     sharpe 0.90
+  vol_idio volatilite 0.97
+
+Plus forte corrélation entre deux variables actives : 0.76 
+
+--- Rendement annualisé (%) en fonction de la volatilité annualisée (%) ----
+Corrélation r = 0.387 
+
+Call:
+lm(formula = y ~ x)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-91.552 -13.234  -0.342  11.279 238.020 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  -15.279      3.559  -4.293 2.13e-05 ***
+x              1.049      0.114   9.198  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 24.84 on 481 degrees of freedom
+Multiple R-squared:  0.1496,	Adjusted R-squared:  0.1478 
+F-statistic: 84.61 on 1 and 481 DF,  p-value: < 2.2e-16
+
+Atypiques au-dessus de +2 : 12 ( 2.5 % )
+Atypiques au-dessous de -2 : 6 ( 1.2 % )
+Levier moyen (2/n) = 0.0041 ; seuil retenu (2 x moyen) = 0.0083 ; maximum = 0.0934 
+Atypiques à fort levier (résidu hors bandes ET levier > seuil) : 11 
+Sans les atypiques : coefficients = -2.796 0.565 ; R2 = 0.078 
+Moyenne des résidus : 4.85e-16 
+Écart-type des résidus par tiers de valeurs ajustées :
+   bas  moyen   haut 
+11.358 16.975 37.444 
+R2 (Multiple R-squared) = 0.15 
+Secteurs des atypiques au-dessus de +2 :
+
+ Consommation discrétionnaire                       Finance 
+                            1                             1 
+                    Industrie    Services aux collectivités 
+                            2                             1 
+    Services de communication Technologies de l'information 
+                            1                             6 
+Secteurs des atypiques au-dessous de -2 :
+
+     Consommation de base                 Matériaux                     Santé 
+                        1                         1                         2 
+Services de communication 
+                        2 
+
+Transformation logarithmique : ln(1 + R) en fonction de ln(volatilité)
+Écart-type des résidus par tiers (modèle log) :
+  bas moyen  haut 
+0.103 0.147 0.266 
+R2 (modèle log) = 0.065 
+
+--- Bêta en fonction de la volatilité annualisée (%) ----
+Corrélation r = 0.776 
+
+Call:
+lm(formula = y ~ x)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.16156 -0.18730  0.02802  0.23282  0.62420 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.230683   0.043099  -5.352 1.35e-07 ***
+x            0.037257   0.001381  26.978  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.3008 on 481 degrees of freedom
+Multiple R-squared:  0.6021,	Adjusted R-squared:  0.6013 
+F-statistic: 727.8 on 1 and 481 DF,  p-value: < 2.2e-16
+
+Atypiques au-dessus de +2 : 1 ( 0.2 % )
+Atypiques au-dessous de -2 : 16 ( 3.3 % )
+Levier moyen (2/n) = 0.0041 ; seuil retenu (2 x moyen) = 0.0083 ; maximum = 0.0934 
+Atypiques à fort levier (résidu hors bandes ET levier > seuil) : 5 
+Sans les atypiques : coefficients = -0.355 0.042 ; R2 = 0.694 
+Moyenne des résidus : 8.06e-18 
+Écart-type des résidus par tiers de valeurs ajustées :
+  bas moyen  haut 
+0.247 0.270 0.362 
+R2 (Multiple R-squared) = 0.602 
+   x prevision
+1 20     0.514
+2 30     0.887
+3 40     1.260
+Secteurs des atypiques au-dessus de +2 :
+
+Finance 
+      1 
+Secteurs des atypiques au-dessous de -2 :
+
+         Consommation de base                       Finance 
+                            3                             2 
+                        Santé     Services de communication 
+                            8                             1 
+Technologies de l'information 
+                            2 
+Sous-industries GICS des atypiques au-dessous de -2 :
+
+                       Managed Health Care 
+                                         4 
+                             Biotechnology 
+                                         1 
+       Consumer Staples Merchandise Retail 
+                                         1 
+                Financial Exchanges & Data 
+                                         1 
+                               Food Retail 
+                                         1 
+                     Health Care Equipment 
+                                         1 
+                      Health Care Services 
+                                         1 
+                      Health Care Supplies 
+                                         1 
+                   Life & Health Insurance 
+                                         1 
+                    Movies & Entertainment 
+                                         1 
+                    Packaged Foods & Meats 
+                                         1 
+                            Semiconductors 
+                                         1 
+Technology Hardware, Storage & Peripherals 
+                                         1 
+Atypiques au-dessous de -2 parmi les assureurs santé (Managed Health Care) : 4 sur 5 
+
+Part du risque de marché dans la variance (r^2 avec l'indice), moyenne :
+ atypiques_bas atypiques_haut       ensemble 
+         0.045          0.522          0.212 
+
+Volatilité de l'indice retrouvée (%), min et max sur les actions : 15.072 15.072 
+Actions au-dessus de la borne beta = sigma / sigma_m : 0 
+
+--- Normalité des résidus standardisés ----
+rendement ~ volatilité : part hors de [-2 ; 2] = 3.7 % (4,6 % pour une loi normale) ; quantiles à 1 % et 99 % = -2.05 2.58 (loi normale : -2.33 2.33 )
+bêta ~ volatilité : part hors de [-2 ; 2] = 3.5 % (4,6 % pour une loi normale) ; quantiles à 1 % et 99 % = -2.9 1.83 (loi normale : -2.33 2.33 )

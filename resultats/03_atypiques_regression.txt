@@ -1,0 +1,78 @@
+
+===== Rendement ~ volatilité : résidus standardisés hors de [-2 ; 2] =====
+                            societe                       secteur      y
+MRNA                        Moderna                         Santé -45.40
+EL     Estée Lauder Companies (The)          Consommation de base -24.33
+ALB           Albemarle Corporation                     Matériaux -11.73
+TTD                Trade Desk (The)     Services de communication  -4.85
+DXCM                         Dexcom                         Santé -16.78
+PSKY Paramount Skydance Corporation     Services de communication  -6.07
+META                 Meta Platforms     Services de communication  75.32
+STX              Seagate Technology Technologies de l'information  80.42
+AVGO                       Broadcom Technologies de l'information  87.79
+RCL           Royal Caribbean Group  Consommation discrétionnaire  80.65
+VST                    Vistra Corp.    Services aux collectivités  97.20
+HWM                Howmet Aerospace                     Industrie  74.98
+WDC                 Western Digital Technologies de l'information  94.70
+GE                     GE Aerospace                     Industrie  81.49
+HOOD              Robinhood Markets                       Finance 142.42
+NVDA                         Nvidia Technologies de l'information 136.73
+PLTR          Palantir Technologies Technologies de l'information 205.24
+APP                        AppLovin Technologies de l'information 301.15
+     residu_std levier fort_levier
+MRNA      -3.72 0.0198        TRUE
+EL        -2.25 0.0068       FALSE
+ALB       -2.24 0.0166        TRUE
+TTD       -2.10 0.0205        TRUE
+DXCM      -2.05 0.0085        TRUE
+PSKY      -2.04 0.0176        TRUE
+META       2.04 0.0036       FALSE
+STX        2.13 0.0048       FALSE
+AVGO       2.16 0.0088        TRUE
+RCL        2.23 0.0039       FALSE
+VST        2.30 0.0137        TRUE
+HWM        2.34 0.0021       FALSE
+WDC        2.55 0.0068       FALSE
+GE         2.69 0.0021       FALSE
+HOOD       3.78 0.0242        TRUE
+NVDA       4.02 0.0110        TRUE
+PLTR       6.15 0.0314        TRUE
+APP        9.81 0.0450        TRUE
+
+===== Bêta ~ volatilité : résidus standardisés hors de [-2 ; 2] =====
+                            societe                       secteur     y
+DG                   Dollar General          Consommation de base  0.09
+PSKY Paramount Skydance Corporation     Services de communication  0.84
+CNC             Centene Corporation                         Santé  0.26
+SMCI                     Supermicro Technologies de l'information  2.37
+MOH               Molina Healthcare                         Santé  0.28
+HUM                          Humana                         Santé  0.35
+UNH              UnitedHealth Group                         Santé  0.27
+GL                       Globe Life                       Finance  0.61
+MRNA                        Moderna                         Santé  1.26
+LW                      Lamb Weston          Consommation de base  0.62
+FSLR                    First Solar Technologies de l'information  1.20
+WST    West Pharmaceutical Services                         Santé  0.70
+DXCM                         Dexcom                         Santé  0.87
+CBOE            Cboe Global Markets                       Finance -0.11
+CI                            Cigna                         Santé  0.25
+KR                           Kroger          Consommation de base  0.00
+KKR                       KKR & Co.                       Finance  1.77
+     residu_std levier fort_levier
+DG        -3.87 0.0042       FALSE
+PSKY      -3.49 0.0176        TRUE
+CNC       -3.42 0.0047       FALSE
+SMCI      -3.34 0.0934        TRUE
+MOH       -3.33 0.0046       FALSE
+HUM       -2.80 0.0036       FALSE
+UNH       -2.55 0.0025       FALSE
+GL        -2.41 0.0053       FALSE
+MRNA      -2.32 0.0198        TRUE
+LW        -2.30 0.0050       FALSE
+FSLR      -2.25 0.0173        TRUE
+WST       -2.20 0.0057       FALSE
+DXCM      -2.18 0.0085        TRUE
+CBOE      -2.12 0.0039       FALSE
+CI        -2.05 0.0021       FALSE
+KR        -2.05 0.0031       FALSE
+KKR        2.08 0.0032       FALSE

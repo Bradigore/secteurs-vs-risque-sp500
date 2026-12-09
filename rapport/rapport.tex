@@ -1,0 +1,1769 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------ Paquets
+% Seuls des paquets installés sur le poste (MiKTeX, vérifiés avec kpsewhich) :
+% microtype et titlesec sont absents, les titres sont donc réglés à la main.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}                      % maths en Latin Modern
+\renewcommand{\rmdefault}{upl}            % texte : URW Palladio
+\renewcommand{\sfdefault}{uhv}            % titres : URW Helvetica
+\usepackage[margin=2.5cm,headheight=22pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{float}                       % placement [H] dans les annexes
+\usepackage{placeins}                    % \FloatBarrier
+\usepackage{hyperref}
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% ------------------------------------------------------------------ Couleurs
+\definecolor{titre}{RGB}{31,58,96}        % bleu nuit
+\definecolor{fond}{RGB}{238,242,248}      % bleu très pâle
+\definecolor{gristexte}{RGB}{90,90,90}
+
+% ------------------------------------------------------------------ Titres
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\Large\sffamily\bfseries\color{titre}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{titre}}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus .5ex \@minus .2ex}{-1em}%
+  {\normalfont\normalsize\sffamily\bfseries\color{titre}}}
+\makeatother
+
+% ------------------------------------------------------------------ Légendes
+\captionsetup{font=small, labelfont={sf,bf,color=titre}, labelsep=period,
+  margin=0.5cm}
+
+% ------------------------------------------------------------------ En-tête et pied
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gristexte}Secteurs boursiers et profils de risque}
+\fancyhead[R]{\small\sffamily\color{gristexte}Projet personnel -- analyse exploratoire en R}
+\fancyfoot[C]{\small\sffamily\color{gristexte}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gristexte!50}\leaders\hrule height \headrulewidth\hfill}}
+
+% ------------------------------------------------------------------ Encadrés
+\newtcolorbox{resultat}{enhanced, breakable, colback=fond, colframe=titre,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=titre, colbacktitle=fond,
+  title={Résultat clé}, attach title to upper={\quad}}
+% « En bref » : résumé de la page 1
+\newtcolorbox{enbref}{enhanced, colback=fond, colframe=titre, boxrule=0.6pt,
+  arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  fonttitle=\sffamily\bfseries, coltitle=white, colbacktitle=titre,
+  title={En bref}}
+% « En clair » : traduction d'un résultat technique en langage courant
+\newcommand{\enclair}[1]{\par\smallskip\noindent{\sffamily\bfseries\small
+  \color{titre}En clair :}~#1\par\smallskip}
+
+% ------------------------------------------------------------------ Choix méthodologiques
+% Une seule numérotation C1, C2... pour le tableau du corps (choix structurants)
+% et celui de l'annexe (choix techniques), citable par \ref
+\newcounter{choix}
+\renewcommand{\thechoix}{C\arabic{choix}}
+\newcommand{\choix}[1]{\refstepcounter{choix}\textbf{\thechoix}\label{#1}}
+\newcommand{\entetechoix}{%
+  \toprule
+   & \textbf{Choix} & \textbf{Justification} & \textbf{Alternative écartée}
+   & \textbf{Conséquence ou limite} \\
+  \midrule}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{colorlinks=true, linkcolor=titre, urlcolor=titre}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Bloc titre
+\thispagestyle{empty}
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{titre} Le secteur d'une action résume-t-il\\[2pt]
+   son profil de risque ?}\\[10pt]
+  {\large Analyse exploratoire de 483 actions du S\&P~500 (2023-2025)}\\[4pt]
+  Semy El Karra -- ING1 Mathématiques appliquées à la finance, CY Tech\\[2pt]
+  Décembre 2026
+\end{center}
+{\color{titre}\rule{\textwidth}{0.8pt}}
+\vspace{2pt}
+
+\begin{enbref}
+\textbf{Question.} Le secteur officiel d'une action (classement GICS en 11
+secteurs) résume-t-il son profil de risque, et suffit-il à repérer les
+actions qui montent et baissent ensemble ?
+
+\smallskip
+\textbf{Méthode.} Nous étudions 483 grandes actions américaines de
+l'indice S\&P~500 sur 2023-2025, décrites par six indicateurs de risque.
+Une analyse en composantes principales (ACP) résume ces indicateurs en
+trois axes, puis une classification (CAH puis k-means) regroupe les
+actions qui se ressemblent. Nous comparons enfin les corrélations entre
+paires d'actions. Tous les calculs sont faits en R.
+
+\smallskip
+\textbf{Résultats.}
+\begin{enumerate}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item En moyenne sur les six indicateurs, le secteur explique 29~\% des
+    écarts entre actions, là où un classement tiré au hasard en
+    expliquerait 2~\%. Il renseigne bien sur la réaction d'une action au
+    pétrole et au marché, à peine sur son risque propre.
+  \item Cinq profils de risque se dégagent. Ils recoupent les secteurs
+    (V de Cramér de 0,57, sur une échelle de 0 à 1) sans s'y confondre,
+    puisque 46,8~\% des actions n'ont pas le profil le plus fréquent de
+    leur secteur. Avec des profils distribués au hasard, cette part
+    serait de 61~\%.
+  \item Le secteur reste le meilleur résumé des actions qui bougent
+    ensemble, mais il ne capte pas tout. Une fois retiré le mouvement d'ensemble du
+    marché, deux actions de secteurs différents et de même profil restent
+    liées (corrélation de 0,13, contre 0,04 sans rien en commun), en
+    particulier les actions calmes. Le constat tient en 2025 avec des
+    profils calculés sur 2023-2024.
+\end{enumerate}
+\textbf{En une phrase :} le secteur dit surtout avec qui une action bouge,
+beaucoup moins combien elle risque.
+\end{enbref}
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Les entreprises cotées sont rangées par secteur d'activité (technologies,
+santé, énergie\ldots) selon une classification officielle, le GICS
+(\emph{Global Industry Classification Standard}, MSCI et S\&P, 2024). Ce
+rangement structure la pratique. Un \textbf{portefeuille} est l'ensemble
+des placements d'un investisseur, et un \textbf{fonds} un portefeuille
+géré par un professionnel, le \textbf{gérant}, pour le compte de nombreux
+épargnants. Beaucoup de fonds sont construits secteur par secteur.
+Gérants et équipes de risque suivent leur \textbf{exposition} par
+secteur, soit la part du portefeuille placée dans chacun, avec l'idée
+qu'un portefeuille réparti entre plusieurs secteurs est diversifié.
+Encore faut-il que le secteur décrive bien la façon dont les actions se
+comportent en bourse. Ce rapport ne suppose aucune connaissance en
+finance. Chaque notion est expliquée à sa première apparition et reprise
+dans le glossaire (annexe~\ref{sec:glossaire}).
+
+\paragraph{Problématique.}
+Sur 2023-2025, pour 483 actions du S\&P~500 (composition au 31/12/2025),
+des classes construites uniquement à partir du profil de risque (risque de
+marché, risque propre, perte maximale, sensibilités aux taux, au pétrole et
+au dollar) recoupent-elles les 11 secteurs GICS, et quelle part des actions
+s'écarte du profil le plus fréquent de son secteur ? Deux actions d'un même
+secteur sont-elles plus corrélées que deux actions d'une même classe de
+risque, autrement dit, le secteur suffit-il à repérer les actions qui
+bougent ensemble ?
+
+\paragraph{Plan.}
+Après la présentation des données et des indicateurs
+(partie~\ref{sec:donnees}), nous suivons la démarche de l'analyse
+exploratoire, de l'analyse univariée (partie~\ref{sec:univariee}) aux
+analyses bivariées (partie~\ref{sec:bivariee}), à l'ACP
+(partie~\ref{sec:acp}) et à la classification
+(partie~\ref{sec:clustering}). La partie~\ref{sec:finance} compare
+secteurs et classes pour repérer les actions qui bougent ensemble, avant
+les limites et la conclusion. Les références citées sont en
+annexe~\ref{sec:references}.
+
+% ======================================================================
+\section{Données et méthode}
+\label{sec:donnees}
+
+L'échantillon compte 483 actions observées sur 752 séances de bourse, du
+03/01/2023 au 31/12/2025. Chacune est décrite par six indicateurs de profil
+de risque, six indicateurs complémentaires et trois variables
+qualitatives. Les choix structurants sont récapitulés au
+tableau~\ref{tab:choix}, les choix techniques en
+annexe~\ref{sec:choixtech}.
+
+\subsection{Population et période}
+
+Le \textbf{S\&P~500} regroupe environ 500 des plus grandes entreprises
+cotées aux États-Unis. Dans tout ce rapport, il représente « le marché »
+(les termes de finance sont définis en annexe~\ref{sec:glossaire}). Les
+individus sont ses composants au 31/12/2025, d'après la dernière version
+de 2025 de la page Wikipédia « List of S\&P 500 companies » (révision
+n\textsuperscript{o}~1329075976, 501 composants). Nous avons figé cette
+version plutôt que de prendre la page actuelle, car elle correspond à la
+fin de la période étudiée et restera identique pour qui relancera le code.
+Elle contient aussi le tableau des entrées et sorties de l'indice, disparu
+depuis (choix~\ref{c:population}). La période, de trois années civiles,
+est la même pour toutes les actions.
+
+\subsection{Sources}
+
+Les prix journaliers viennent de Yahoo Finance. Ce sont des prix
+\textbf{ajustés}. Quand une entreprise verse un dividende, son cours
+baisse mécaniquement du même montant sans que l'actionnaire ait rien
+perdu, et l'ajustement corrige cette baisse. Le secteur vient de
+Wikipédia, dont la licence (CC~BY-SA) autorise la réutilisation en citant
+la source (choix~\ref{c:sources}).
+
+En plus de l'indice, quatre séries de marché complètent les prix. Chacune
+représente une force qui pèse sur beaucoup d'entreprises à la fois :
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+  \item le \textbf{taux à 10 ans}, auquel l'État américain emprunte pour
+    dix ans ; il sert de référence aux crédits, et sa hausse renchérit
+    l'endettement des entreprises ;
+  \item le prix du \textbf{pétrole} WTI, le brut de référence aux
+    États-Unis, qui est une recette pour les producteurs et un coût pour
+    les transporteurs ;
+  \item un \textbf{indice du dollar}, qui mesure sa valeur face à un panier
+    de grandes monnaies ; un dollar fort pénalise les entreprises qui
+    vendent à l'étranger ;
+  \item le taux à 3 mois de l'État américain, dont la moyenne sur la
+    période (4,68~\% par an) sert de \textbf{taux sans risque}, soit ce
+    que rapporte un placement presque sans risque, auquel on compare le
+    gain des actions.
+\end{itemize}
+
+\subsection{Exclusions}
+
+Nous passons de 501 à 483 actions (choix~\ref{c:exclusions}). Les 9
+sociétés retirées de la cote en 2026 sont exclues, car Yahoo ne fournit
+plus leur historique. S'y ajoutent 6 sociétés introduites en bourse ou
+issues d'une scission après le 03/01/2023, dont l'historique ne couvre pas
+les 752 séances. Restent 3 sociétés cotées deux fois, sous deux catégories
+d'actions qui ne donnent pas les mêmes droits de vote (GOOG et GOOGL pour
+Alphabet, par exemple). Pour chacune, nous gardons la cotation dont le
+volume moyen d'échanges est le plus élevé. Quatre sociétés renommées en
+2026 (BK devenue BNY, par exemple) ont été retrouvées grâce à leur numéro
+d'identification auprès de l'autorité boursière américaine (la SEC), qui
+ne change pas. Le fichier final ne compte aucune valeur manquante.
+
+\subsection{Indicateurs}
+\label{sec:indicateurs}
+
+Chaque indicateur est calculé à partir des \textbf{rendements} de l'action.
+Le rendement d'un jour est la variation relative du prix ajusté,
+$r_t = P_t/P_{t-1} - 1$ ; une action qui passe de 100 à 102~\$ a un
+rendement de 2~\% ce jour-là. Pour chaque action, nous disposons ainsi
+d'un échantillon de 751 rendements journaliers, auquel s'appliquent les
+outils habituels de la statistique. Les exemples chiffrés ci-dessous
+viennent de nos données.
+
+\paragraph{Rendement annualisé.}
+C'est le gain moyen par an sur la période, intérêts composés, autrement
+dit le taux annuel constant qui mènerait du premier au dernier prix.
+Nvidia a un rendement annualisé de 136,7~\%, UnitedHealth de
+$-12{,}5$~\%.
+
+\paragraph{Volatilité.}
+La volatilité mesure à quel point le prix fait des montagnes russes. Il
+s'agit simplement de l'\emph{écart-type} des rendements journaliers,
+ramené à l'année en le multipliant par $\sqrt{252}$ (252 séances par an).
+Elle vaut 14,7~\% par an pour Coca-Cola, 50,2~\% pour Nvidia et 15,1~\%
+pour l'indice.
+
+\paragraph{Bêta et modèle de marché.}
+Le \textbf{bêta} dit de combien une action bouge, en moyenne, quand le
+marché bouge de 1~\%. C'est la \emph{pente de la droite de régression} des
+rendements de l'action sur ceux de l'indice. Ce \textbf{modèle de marché},
+$r_t = \alpha + \beta\, r_{m,t} + \varepsilon_t$, est estimé par les
+moindres carrés sur les rendements journaliers (Sharpe, 1963 ; 1964).
+Son ordonnée à l'origine $\alpha$, le rendement moyen de l'action les
+jours où le marché ne bouge pas, ne sert pas ici. Le bêta de Nvidia vaut
+2,15 : quand le marché monte de 1~\%, Nvidia monte en moyenne de 2,15~\%.
+Coca-Cola, avec un bêta de 0,13, suit à peine le marché. Au-dessus de 1,
+une action amplifie les mouvements du marché.
+
+\paragraph{Volatilité idiosyncratique (risque propre).}
+Elle mesure ce que le marché n'explique pas. C'est l'\emph{écart-type des
+résidus} $\varepsilon_t$ du modèle de marché, annualisé comme la
+volatilité, autrement dit le risque propre à l'entreprise (résultats
+décevants, procès, changement de dirigeant\ldots). Ce risque disparaît en
+grande partie quand on détient beaucoup d'actions différentes, parce que
+leurs mauvaises surprises propres se compensent ; c'est le principe de la
+\textbf{diversification}. Le risque de marché, mesuré par le bêta, ne se
+dilue pas ainsi. UnitedHealth a un bêta de 0,27 mais une volatilité
+idiosyncratique de 33,6~\%. Son cours bouge beaucoup, pour des raisons qui
+lui sont propres. La \textbf{corrélation au marché} $\rho$ est la
+corrélation linéaire entre les rendements de l'action et ceux de
+l'indice ; elle vaut 0,69 pour Apple et 0,12 pour UnitedHealth.
+
+La décomposition de la variance de la régression (variance totale $=$
+variance expliquée $+$ variance résiduelle) relie ces indicateurs :
+\[
+  \sigma^2 = \beta^2\sigma_m^2 + \sigma_\varepsilon^2 ,
+\]
+où $\sigma_m$ est la volatilité de l'indice. Puisque la volatilité totale
+se déduit du bêta et du risque propre, ce sont ces deux derniers qui
+servent de variables actives (choix~\ref{c:beta}). Tous sont calculés sur
+les mêmes rendements journaliers. Sur les variances annuelles, l'écart
+maximal entre les deux membres de l'égalité est de $5{,}6\cdot10^{-16}$,
+soit la précision de calcul de l'ordinateur. L'égalité est exacte.
+
+\paragraph{Perte maximale.}
+C'est la pire chute subie par un investisseur malchanceux, entré au plus
+haut et sorti au plus bas qui a suivi. UnitedHealth a perdu jusqu'à
+61,4~\% depuis son sommet, Coca-Cola au plus 17,3~\%. Contrairement à la
+volatilité, cet indicateur dépend de l'ordre des rendements. Cinq baisses
+d'affilée creusent une chute plus profonde que les mêmes baisses séparées
+par des hausses, pour un écart-type identique.
+
+\paragraph{Ratio de Sharpe.}
+Il rapporte le rendement obtenu en plus du taux sans risque à la
+volatilité, $(R - r_f)/\sigma$, et répond ainsi à la question « le risque
+pris a-t-il été payé ? ». Nvidia a un Sharpe de 2,63. Celui
+d'UnitedHealth, $-0{,}51$, signifie qu'elle a rapporté moins qu'un
+placement sans risque.
+
+\paragraph{Sensibilités au taux, au pétrole et au dollar.}
+Une sensibilité dit comment une action réagit à un facteur économique,
+\emph{une fois retiré l'effet du marché}. Nous l'obtenons par une
+\textbf{régression multiple} (plusieurs variables explicatives à la fois)
+des rendements de l'action sur ceux de l'indice et des trois facteurs :
+\[
+  r_i = \alpha + \beta_m r_m + \beta_{\text{taux}}\,\Delta\text{taux}
+        + \beta_{\text{pétrole}}\, r_{\text{pétrole}}
+        + \beta_{\text{dollar}}\, r_{\text{dollar}} + \varepsilon .
+\]
+Comme dans toute régression multiple, chaque coefficient mesure l'effet
+d'un facteur quand les autres restent fixes. La régression porte sur des
+rendements \emph{hebdomadaires} (157 semaines). Les marchés du pétrole, des
+changes et des taux ne ferment pas à la même heure que la bourse
+américaine, et des rendements journaliers mêleraient des journées
+décalées. Pour le taux, dont le niveau n'est pas un rendement, nous
+prenons sa variation d'une semaine à l'autre en \textbf{points de
+pourcentage} ; un taux qui passe de 4~\% à 5~\% monte d'un point. Il y a
+donc deux bêtas. Celui des variables actives vient du modèle de marché
+journalier. Le coefficient $\beta_m$ de la régression hebdomadaire sert
+seulement à retirer l'effet du marché et n'est pas conservé
+(choix~\ref{c:beta}).
+
+Une première version, fondée sur de simples corrélations avec chaque
+facteur, donnait trois sensibilités corrélées entre elles de 0,51 à 0,66,
+signe que toutes trois mesuraient en partie le marché. Avec la régression
+multiple, ces corrélations tombent entre 0,03 et 0,17
+(choix~\ref{c:sensibilites}).
+
+\enclair{quand le pétrole monte de 1~\% sur une semaine, à marché, taux et
+dollar inchangés, ExxonMobil gagne en moyenne 0,50~\%. Une hausse du taux
+10~ans de 4~\% à 5~\% en une semaine ferait baisser NextEra Energy, une
+compagnie d'électricité, de 9,9~\% cette semaine-là, soit environ 1~\% par
+dixième de point. JPMorgan, une banque, monterait au contraire de 5,6~\%.
+La compagnie d'électricité emprunte beaucoup pour construire ses
+centrales, tandis que la banque prête plus cher quand les taux montent.}
+
+\subsection{Variables actives, supplémentaires et qualitatives}
+
+\paragraph{Variables actives.}
+L'ACP et la classification reposent sur six variables de profil de risque :
+le bêta, la volatilité idiosyncratique, la perte maximale et les trois
+sensibilités. Aucune ne se déduit des autres, et leur plus forte
+corrélation est de 0,76. La volatilité totale est écartée, puisqu'elle se
+déduit exactement du bêta et de la volatilité idiosyncratique par la
+décomposition ci-dessus et qu'elle est corrélée à 0,97 avec la seconde
+(choix~\ref{c:beta}). Il en va de même de la corrélation au marché, car
+$\rho = \beta\sigma_m/\sigma$.
+
+\paragraph{Variables supplémentaires.}
+Le rendement, le Sharpe, la volatilité totale et la corrélation au marché
+sont projetés sur les axes sans contribuer à leur construction. Le
+rendement est un \emph{résultat}, pas un profil de risque. Il est aussi
+bruité, car quelques fortes hausses ou baisses suffisent à le changer ;
+deux actions au même profil peuvent ainsi avoir des rendements très
+différents sur trois ans. Le Sharpe lui est corrélé à 0,90
+(choix~\ref{c:rendement}). L'\textbf{asymétrie} dit si les fortes baisses
+sont plus marquées que les fortes hausses, et l'\textbf{aplatissement} si
+les journées extrêmes sont plus fréquentes que pour une loi normale (ce
+sont les moments centrés d'ordre 3 et 4, divisés par $\sigma^3$ et
+$\sigma^4$). Eux aussi sont supplémentaires, car une seule journée suffit
+souvent à les porter. Pour 166 actions (34,4~\%), retirer la séance la
+plus extrême de la période change l'un des deux de plus de moitié, ou
+inverse le signe de l'asymétrie. Ils décrivent alors un événement isolé
+plutôt qu'un comportement (choix~\ref{c:asymetrie}).
+
+\paragraph{Variables qualitatives.}
+Le secteur GICS compte 11 modalités. La \textbf{capitalisation boursière},
+valeur totale de l'entreprise en bourse (nombre d'actions multiplié par
+leur cours), est découpée en terciles. Les seuils, quantiles d'ordre 1/3
+et 2/3, sont de 27,1 et 75,8~milliards de dollars.
+Faute de série historique gratuite, nous utilisons la capitalisation de
+décembre 2026 (choix~\ref{c:cap}). L'ancienneté dans l'indice distingue
+les entrées d'avant 2013, de 2013-2022, et de 2023 ou après.
+
+% ---------------------------------------------------------------- Tableau des choix structurants
+\begin{table}[htbp]
+\centering
+\caption{Récapitulatif des choix méthodologiques structurants. Les choix
+techniques sont en annexe~\ref{sec:choixtech}.}
+\label{tab:choix}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.6cm}LLLL@{}}
+\entetechoix
+\choix{c:population} & Composants au 31/12/2025 (révision Wikipédia
+  n\textsuperscript{o}~1329075976), 2023-2025
+  & Fin de la période ; liste identique pour qui relance le code
+  & Page actuelle
+  & Seules les sociétés présentes fin 2025 ; trois entrées du 22/12/2025
+  (CRH, Carvana, Comfort Systems USA) manquent \\
+\choix{c:exclusions} & 501 $\to$ 483 actions
+  & 9 sociétés retirées de la cote en 2026, sans historique chez Yahoo ;
+  6 historiques incomplets ; 3 sociétés cotées deux fois
+  & Combler les trous ; garder les deux cotations
+  & Les sociétés retirées de la cote manquent \\
+\choix{c:sources} & Prix Yahoo ajustés, secteur GICS de Wikipédia
+  & La source testée d'abord (FMP) donne des prix non ajustés et un autre
+  classement
+  & Source FMP
+  & Yahoo n'est pas une source officielle \\
+\choix{c:beta} & Bêta et risque propre actifs (modèle de marché journalier)
+  & La volatilité totale se déduit des deux ; elle est corrélée à 0,97 au
+  risque propre
+  & Volatilité totale active
+  & Le risque est lu en deux parts : marché et propre \\
+\choix{c:rendement} & Rendement, Sharpe, volatilité, corrélation au marché
+  en supplémentaires
+  & Le rendement est un résultat, pas un profil, et il est bruité ; Sharpe
+  et rendement corrélés à 0,90
+  & Rendement actif
+  & Le lien risque-rendement se lit sur les axes \\
+\choix{c:asymetrie} & Asymétrie et aplatissement en supplémentaires
+  & Une seule séance les porte pour 34,4~\% des actions
+  & Variables actives
+  & La forme des rendements n'entre pas dans les classes \\
+\choix{c:sensibilites} & Sensibilités : régression multiple hebdomadaire
+  & Les marchés ne ferment pas à la même heure ; liens entre sensibilités
+  ramenés de 0,51-0,66 à 0,03-0,17
+  & Corrélations simples, journalières
+  & 157 semaines seulement : estimations bruitées \\
+\choix{c:cap} & Capitalisation de décembre 2026 en terciles ; valeur
+  d'avant fusion pour EQR et PSKY
+  & Pas de série historique gratuite ; les nouveaux symboles (VMRK, SKYD)
+  désignent des sociétés issues de fusions de 2026
+  & Capitalisation historique ; valeur de la société fusionnée
+  & Approximation, sans effet sur l'ACP ni les classes \\
+\choix{c:survivant} & Biais du survivant et de retrait de la cote assumés
+  & Étude descriptive ; 50 sorties et 40 entrées récentes sur la période
+  & Reconstituer l'indice date par date
+  & Les conclusions valent pour les sociétés présentes fin 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Analyse univariée}
+\label{sec:univariee}
+
+\begin{resultat}
+Une action sur huit (58 sur 483) est atypique sur au moins une variable de
+risque. Ces valeurs extrêmes sont réelles et nous les gardons.
+\end{resultat}
+
+\paragraph{Les six variables actives.}
+Le bêta médian est de 0,83, et 38,1~\% des actions ont un bêta supérieur à
+1 ; elles amplifient les mouvements de l'indice. La volatilité
+idiosyncratique médiane atteint 23,8~\% par an, la perte maximale médiane
+33,4~\%. Pour la majorité des actions, les sensibilités au taux et au
+dollar sont négatives (58,2~\% et 61,9~\% des cas). La sensibilité au
+pétrole, elle, est centrée sur zéro. Sa médiane de 0,009 signifie qu'une
+hausse de 1~\% du pétrole ne change à peu près rien pour l'action typique.
+
+\paragraph{Valeurs atypiques.}
+Nous reprenons les moustaches de Tukey du cours :
+\[
+  m = Q_1 - 1{,}5\,(Q_3 - Q_1), \qquad M = Q_3 + 1{,}5\,(Q_3 - Q_1).
+\]
+Au-delà de ces bornes, 58 actions (12~\%) sont atypiques sur au moins une
+variable active (boîtes de Tukey en annexe, figure~\ref{fig:box}). Toutes
+correspondent à des comportements réels et non à des erreurs de données,
+si bien que nous les gardons (choix~\ref{c:atypiques}). Les distributions
+de la volatilité idiosyncratique et de la perte maximale sont étirées vers
+la droite. Nous ne les transformons pas, car l'ACP travaillera sur données
+centrées-réduites et nous contrôlerons l'influence des valeurs extrêmes
+sur ses axes (choix~\ref{c:log}).
+
+\paragraph{Une piste pour la suite.}
+Sur les 24 actions atypiques pour la sensibilité au pétrole, 19
+appartiennent à l'énergie. Le secteur semble expliquer cette
+sensibilité. Le rapport de corrélation permettra de vérifier, en
+partie~\ref{sec:quantiquali}, s'il en va de même pour les autres variables.
+
+\paragraph{Variables qualitatives.}
+Le plus petit secteur, les services de communication, compte 18 actions
+(3,7~\%). Les plus grands, la finance et l'industrie, en comptent 76
+chacun (15,7~\%). Chaque secteur est décrit en une ligne dans le
+glossaire. Les terciles de capitalisation comptent 161 actions chacun.
+Enfin, 61,9~\% des actions sont dans l'indice depuis avant 2013, et
+8,3~\% y sont entrées en 2023 ou après.
+
+% ======================================================================
+\section{Analyses bivariées}
+\label{sec:bivariee}
+
+\subsection{Variables quantitatives entre elles}
+\label{sec:quantiquanti}
+
+\begin{resultat}
+Sur 2023-2025, les actions les plus volatiles ont un peu mieux rapporté,
+mais la volatilité n'explique que 15~\% de la variance des rendements,
+et ce lien tient en partie à une poignée d'actions. Le bêta suit la
+volatilité de bien plus près ($R^2 = 0{,}60$), sauf pour les actions dont
+le risque est surtout propre, nombreuses dans la santé.
+\end{resultat}
+
+\paragraph{Corrélations.}
+La matrice des corrélations des douze variables est donnée en
+annexe (figure~\ref{fig:cor}). Entre variables actives (bloc en haut à
+gauche), aucune corrélation ne dépasse 0,76 en valeur absolue, valeur
+atteinte par la perte maximale et la volatilité idiosyncratique. Sur les
+douze variables, deux paires seulement dépassent 0,8 : la volatilité
+totale avec la volatilité idiosyncratique (0,97), et le rendement avec le
+Sharpe (0,90). Les choix~\ref{c:beta} et~\ref{c:rendement} écartent
+justement ces redondances des variables actives. Le rendement est lié
+avant tout au bêta (0,50) et à la sensibilité au dollar (0,48), deux
+constats propres à cette période.
+
+\paragraph{Méthode.}
+Pour les deux régressions qui suivent, nous appliquons les sept points du
+cours : nuage de points, corrélation, droite des moindres carrés,
+observations atypiques, hypothèses sur les résidus, $R^2$ et prévision. Une
+observation est atypique si son résidu standardisé sort de $[-2\,;\,2]$. Nous
+la jugeons influente si, de plus, son levier (poids de l'observation dans
+le calcul de la droite) dépasse $4/n$, soit deux fois le levier moyen, qui
+vaut $2/n$ (choix~\ref{c:levier}).
+
+\paragraph{Rendement et volatilité.}
+L'idée qu'un risque plus élevé soit rémunéré par un rendement plus élevé
+ne se vérifie que faiblement sur 2023-2025. La corrélation vaut 0,387 et
+le $R^2$ 0,15 (figure~\ref{fig:nuages}, à gauche). Sur 18 actions
+atypiques, 12 sont au-dessus de la droite, dont 6 en technologies de
+l'information. Sans elles, le $R^2$ tombe à 0,078 ; le lien tient en
+partie à quelques valeurs exceptionnelles, comme AppLovin (résidu
+standardisé de 9,8). La dispersion des résidus augmente fortement avec la
+volatilité (annexe~\ref{sec:residus}). Nous n'appliquons pas le point~7,
+car prévoir un rendement sort du cadre descriptif de l'étude
+(choix~\ref{c:prevision}) ; ce rendement bruité est à sa place en variable
+supplémentaire (choix~\ref{c:rendement}).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{biv_nuages.pdf}
+  \caption{Rendement annualisé (à gauche) et bêta (à droite) en fonction de
+  la volatilité annualisée (483 actions), avec la droite de régression.
+  Orange : résidu standardisé supérieur à 2 ; gris foncé : inférieur
+  à $-2$. À droite, la droite en pointillés est la borne
+  $\beta = \sigma/\sigma_m$ (corrélation au marché égale à 1).}
+  \label{fig:nuages}
+\end{figure}
+
+Sur cette période, les actions les plus agitées ont un peu mieux
+rapporté, grâce surtout à quelques valeurs technologiques vedettes. Ce
+constat ne se généralise pas à d'autres périodes.
+
+\paragraph{Bêta et volatilité.}
+La corrélation vaut 0,776 et le $R^2$ 0,602, si bien que la volatilité
+explique 60~\% de la variance du bêta. La droite des moindres carrés est
+$\widehat{\beta} = -0{,}231 + 0{,}0373\,\sigma$. Pour une action volatile
+à 30~\%, elle prévoit un bêta de 0,89 (point~7) ; à 20 et 40~\%, elle
+prévoit 0,51 et 1,26. Sur les 17 actions atypiques, 16 sont sous la
+droite, et 5 ont un fort levier. Sans les atypiques, le $R^2$ monte à
+0,694. Le diagnostic des résidus figure en annexe~\ref{sec:residus}.
+
+Plus une action est volatile, plus son bêta peut être faible ou fort, et
+le nuage s'élargit vers la droite. Mais toutes les actions restent
+sous une même droite passant par l'origine (figure~\ref{fig:nuages}, à
+droite). Cette borne vient d'une propriété de la régression simple, où la
+pente vaut la corrélation multipliée par le rapport des écarts-types :
+\[
+  \beta = \rho\,\frac{\sigma}{\sigma_m}, \qquad |\rho| \le 1
+  \quad\Longrightarrow\quad \beta \le \frac{\sigma}{\sigma_m} ,
+\]
+avec $\sigma_m = 15{,}07~\%$. Seule une action parfaitement corrélée au
+marché ($\rho = 1$), sans aucun risque propre, atteindrait cette
+borne ; aucune ne la dépasse. Plus une action se tient loin sous la borne,
+plus sa corrélation au marché est faible.
+
+Les 16 actions sous la droite sont volatiles sans suivre le marché. Le
+marché n'explique en moyenne que 4,5~\% de la variance de leurs
+rendements, contre 21,2~\% pour l'ensemble des actions (c'est le $R^2$ de
+leur modèle de marché, égal au carré de leur corrélation au marché). Huit
+d'entre elles appartiennent à la santé, dont 4 des 5 assureurs santé de
+l'échantillon.
+
+\enclair{les assureurs santé sont l'exemple type du risque propre.
+UnitedHealth a une volatilité de 33,8~\%, plus du double de celle de
+l'indice, pour un bêta de 0,27. Son cours a beaucoup bougé, rarement en
+même temps que le marché. En détenant cette action parmi beaucoup
+d'autres, un investisseur dilue ce risque propre à l'entreprise. Il ne
+peut pas diluer de la même façon celui d'une action à fort bêta, qui
+baisse avec tout le marché.}
+
+La volatilité mêle ainsi deux risques, que les variables actives séparent
+(choix~\ref{c:beta}).
+
+\subsection{Variables quantitatives et secteur}
+\label{sec:quantiquali}
+
+\begin{resultat}
+Le secteur explique 58~\% de la variance de la sensibilité au pétrole,
+mais 12~\% seulement de celle du risque propre. En moyenne sur les six
+variables actives, il en explique 29~\%.
+\end{resultat}
+
+\paragraph{Rapport de corrélation.}
+Le lien entre une variable quantitative $Y$ et le secteur se mesure par
+le rapport de corrélation du cours,
+\[
+  \eta^2 = \frac{\text{variance inter-secteurs}}{\text{variance totale}} .
+\]
+Il vaut 0 si les moyennes des secteurs sont toutes égales, et 1 si toutes
+les actions d'un même secteur ont la même valeur. Nous le lisons dans la
+table d'analyse de la variance de la régression de $Y$ sur le secteur.
+
+
+\paragraph{Deux familles de variables.}
+La figure~\ref{fig:eta2} (annexe~\ref{sec:correlations}) confirme la piste
+de l'analyse univariée. Les réactions aux grands mouvements communs
+dépendent fortement du secteur, qu'il s'agisse du pétrole (0,58), de la
+corrélation au marché (0,44), du bêta (0,38) ou du taux (0,36). Le risque
+propre (0,12) et la perte maximale (0,10) en dépendent peu. La
+figure~\ref{fig:boxsecteur} (annexe~\ref{sec:correlations}) oppose les
+deux extrêmes. Sur le pétrole, l'énergie se détache seule, loin de tous
+les autres secteurs. Pour la volatilité idiosyncratique, au contraire, les
+boîtes se chevauchent d'un secteur à l'autre. Le bêta occupe une position
+intermédiaire, avec une médiane qui va de 0,21 (consommation de base) à
+1,32 (technologies de l'information).
+
+
+Recalculer les moustaches de Tukey à l'intérieur de chaque secteur
+confirme ce partage. Sur les 24 actions atypiques pour le pétrole, seules
+3 le restent quand on les compare aux seules actions de leur secteur,
+et 3 sur 8 pour le bêta. À l'inverse, 11 des 14 atypiques de la
+volatilité idiosyncratique restent atypiques dans leur secteur, de même
+que 5 des 6 atypiques de la perte maximale. Leurs écarts tiennent à la
+société, non au secteur.
+
+\paragraph{Mise en garde du cours sur les atypiques.}
+Les valeurs atypiques faussent moyennes, variances et $\eta^2$. Sans
+elles, $\eta^2$ change peu pour cinq des six variables actives. Il chute
+en revanche de 0,58 à 0,16 pour le pétrole, parce que les actions
+retirées sont alors les pétrolières elles-mêmes, qui portent l'effet du
+secteur. Nous gardons l'$\eta^2$ calculé sur toutes les actions
+(choix~\ref{c:etarobuste}).
+
+\enclair{connaître le secteur d'une action renseigne bien sur sa
+façon de réagir au marché, au pétrole et aux taux, très peu sur ses
+risques propres. Une compagnie pétrolière réagit au pétrole comme les
+autres pétrolières ; deux sociétés de santé peuvent avoir des risques
+propres très différents.}
+
+\paragraph{Capitalisation et ancienneté.}
+La classe de capitalisation n'explique quasiment rien des variables
+actives ($\eta^2$ au plus 0,072, pour la perte maximale). L'ancienneté
+dans l'indice compte davantage pour le risque propre ($\eta^2 = 0{,}20$,
+contre 0,12 pour le secteur). Pour comparer, il faut tenir compte du
+nombre de modalités $k$, car même sans aucun lien, $\eta^2$ vaut en
+moyenne $(k-1)/(n-1)$. Cette valeur de référence est de 0,021 pour les 11
+secteurs et de 0,004 pour les 3 classes d'ancienneté. Avec moins de
+modalités, et ainsi moins de chances d'y parvenir par hasard, l'ancienneté
+explique mieux le risque propre que le secteur. Elle n'en est pas pour
+autant une cause. Les entrées récentes sont vraisemblablement des
+sociétés jeunes et en croissance, ce que nos données ne vérifient pas.
+
+Les 40 actions entrées dans l'indice en 2023 ou après ont un rendement
+annualisé médian de 36,0~\% (moyenne 46,0~\%). Pour celles présentes
+avant 2013, il est de 11,4~\% (moyenne 13,6~\%). Quelques valeurs ne
+suffisent pas à l'expliquer. Sans les trois plus fortes (AppLovin,
+Palantir et Robinhood), les 37 autres gardent un rendement médian de
+30,6~\% (moyenne 32,2~\%). Il s'agit d'un \textbf{biais de sélection à
+l'entrée}. Une action entre dans l'indice parce que sa capitalisation, et
+souvent son cours, a déjà fortement monté. Ce biais est voisin du biais
+du survivant, sans se confondre avec lui. Le premier ajoute des gagnants
+récents, quand le second retire des perdants (partie~\ref{sec:limites}).
+
+\subsection{Variables qualitatives entre elles}
+\label{sec:qualiquali}
+
+Le secteur n'est que faiblement lié aux deux autres variables
+qualitatives (tableau~\ref{tab:khi2}). Le test du $\chi^2$ du cours
+compare les effectifs observés à ceux attendus si les deux variables
+étaient indépendantes. Dans les deux cas, la statistique dépasse le seuil
+de la table à 5~\%, avec une p-valeur de 0,002 pour la capitalisation et
+de 0,039 pour l'ancienneté, ce second cas étant juste au-dessus du seuil.
+Le \textbf{V de Cramér} ramène le $\chi^2$ entre 0 (indépendance) et 1
+(lien parfait) :
+\[
+  V = \sqrt{\chi^2 / (n\,(\min(k,l) - 1))} .
+\]
+Il vaut environ 0,2 dans les deux cas. Pour l'ancienneté, la classe
+« entrée en 2023 ou après » donnait 8 effectifs théoriques sur 33
+inférieurs à 5. Nous l'avons regroupée avec 2013-2022, comme le prévoit
+le cours (choix~\ref{c:regroupement}). En somme, le secteur est un peu lié
+à la taille des entreprises et à leur ancienneté dans l'indice, sans que
+l'un renseigne vraiment sur l'autre. Le croisement qui répond à la
+problématique, entre classes de risque et secteurs, vient en
+partie~\ref{sec:clustering}.
+
+\begin{table}[htb]
+\centering
+\caption{Liens entre le secteur et les deux autres variables qualitatives
+(483 actions). Seuil : valeur de la table du $\chi^2$ à 5~\%.}
+\label{tab:khi2}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Croisement & $\chi^2$ & ddl & Seuil à 5~\% & Effectif théorique min. & V de Cramér \\
+\midrule
+Secteur $\times$ capitalisation (3 terciles) & 42,88 & 20 & 31,41 & 6,00 & 0,211 \\
+Secteur $\times$ ancienneté (2 classes) & 19,12 & 10 & 18,31 & 6,86 & 0,199 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================
+\section{Analyse en composantes principales}
+\label{sec:acp}
+
+\begin{resultat}
+Trois axes résument 77~\% de l'inertie (la dispersion totale des
+actions) : le niveau de risque, la réaction aux taux et au dollar, et le
+pétrole. Seul le troisième isole un secteur, l'énergie. Sur les deux
+premiers, les secteurs occupent des positions moyennes distinctes, alors
+que le secteur n'explique que 23~\% et 30~\% de la variance des positions
+des actions.
+\end{resultat}
+
+\paragraph{Démarche.}
+L'ACP cherche les directions selon lesquelles les actions diffèrent le
+plus, et résume ainsi six indicateurs en quelques axes. Centrer et
+réduire les six variables actives leur donne le même poids, quelle que
+soit leur unité. Les six autres indicateurs sont projetés en variables
+quantitatives supplémentaires. Le secteur, en variable qualitative
+supplémentaire, est représenté par le \textbf{barycentre} (le point
+moyen) de ses actions, sans intervenir dans le calcul des axes.
+
+\paragraph{Nombre d'axes.}
+Les quatre premières valeurs propres (2,39, 1,33, 0,92 et 0,80) sont
+suivies d'une chute, à 0,36 puis 0,21 (figure~\ref{fig:acpcercle}, à
+gauche). Les deux premiers axes gardent 61,9~\% de l'inertie, les trois
+premiers 77,3~\%. Nous retenons trois axes, le premier nombre qui dépasse
+le repère d'environ 70~\% du cours. Le critère de Kaiser ne garde que les
+axes de valeur propre supérieure à 1, ceux qui résument plus qu'une
+variable à elle seule. Il s'arrêterait à deux axes, puisque le troisième
+a une valeur propre de 0,92, mais cet axe s'interprète sans ambiguïté :
+c'est le pétrole. Le coude le plus marqué se situe après le quatrième axe
+(13,3~\% de l'inertie), qui porte surtout la sensibilité au taux. Les
+trois axes retenus ne représentent cette variable qu'à 47~\% (somme de
+ses cos² 0,157 + 0,303 + 0,012), ce dont nous tenons compte pour la lire
+(choix~\ref{c:axes}). On passe ainsi de six nombres par action à trois,
+en gardant plus des trois quarts de la dispersion.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{acp_valeurs_propres_cercle.pdf}
+  \caption{À gauche, part de l'inertie de chaque axe et inertie cumulée ;
+  les trois axes retenus sont en bleu foncé. À droite, cercle des
+  corrélations du premier plan : variables actives en bleu, variables
+  supplémentaires en orange pointillé.}
+  \label{fig:acpcercle}
+\end{figure}
+
+\paragraph{Axe 1 : le niveau de risque (39,8~\%).}
+Trois variables y sont fortement corrélées : la volatilité
+idiosyncratique (0,88), la perte maximale (0,82) et le bêta (0,80). À
+elles trois, elles apportent 88~\% de la construction de l'axe, avec des
+contributions de 32,7, 28,3 et 26,8~\% pour une moyenne de
+$100/6 = 16{,}7$~\%. La volatilité totale, en supplémentaire, lui est
+corrélée à 0,94. À droite se trouvent les actions qui bougent beaucoup,
+chutent fort et amplifient le marché, à gauche les actions calmes.
+
+\paragraph{Axe 2 : taux et dollar (22,1~\%).}
+La sensibilité au dollar le construit pour moitié (corrélation 0,84,
+contribution 52,5~\%), celle au taux pour près d'un quart (0,55,
+contribution 22,8~\%). L'axe oppose ces sensibilités à la perte maximale
+($-0{,}41$). En haut se placent les actions qui montent avec le dollar et
+les taux, en moyenne la finance, l'industrie et les technologies. En bas
+viennent les secteurs dits \textbf{défensifs}, dont les produits restent
+achetés quelle que soit la conjoncture (consommation de base, santé,
+immobilier). En supplémentaires, le rendement et le Sharpe sont plus
+corrélés à cet axe (0,53 et 0,62) qu'au premier (0,27 et 0,08).
+
+Ce lien pourrait n'être qu'un effet de calcul, puisque sensibilités et
+rendement sont mesurés sur les mêmes semaines : si le dollar a monté sur
+la période, une action sensible au dollar a forcément gagné. Pour le
+vérifier, nous découpons le rendement hebdomadaire moyen de chaque action
+en deux parts. La première vient des variations du taux, du pétrole et du
+dollar (sensibilité multipliée par la variation moyenne du facteur). La
+seconde, notée $\alpha$, est la constante de la régression, soit ce que
+les facteurs n'expliquent pas. La première part pèse peu. Son écart-type
+d'une action à l'autre est de 1,1 point de rendement annuel, contre
+16,3 points pour $\alpha$. L'axe 2 reste d'ailleurs corrélé à 0,46 avec
+$\alpha$, contre 0,54 avec le rendement complet. Les actions du haut de
+l'axe 2 ont bien mieux rapporté sur 2023-2025, sans que ce soit un effet
+de calcul ; c'est une observation sur cette période, qui ne dit rien des
+suivantes.
+
+\paragraph{Axe 3 : le pétrole (15,4~\%).}
+La sensibilité au pétrole le construit à elle seule ou presque
+(corrélation 0,93, contribution 92,9~\%). Le barycentre de l'énergie s'y
+place à 3,24, loin de tous les autres secteurs, et les actions de
+l'énergie apportent 54,8~\% de son inertie. Avec un rapport de
+corrélation de 0,59 entre les coordonnées sur cet axe et le secteur, il
+s'agit de l'axe du secteur de l'énergie.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.88\textwidth]{acp_individus_secteur.pdf}
+  \caption{Les 483 actions dans le premier plan factoriel, colorées par
+  secteur, avec le barycentre de chaque secteur (losanges). À droite,
+  agrandissement du cadre en pointillés.}
+  \label{fig:acpind}
+\end{figure}
+
+\paragraph{Les secteurs sur les axes.}
+Dans le premier plan (figure~\ref{fig:acpind}), les barycentres
+s'ordonnent de façon lisible. Les technologies de l'information et
+l'énergie sont à droite (risque élevé), les services aux collectivités,
+l'immobilier et la consommation de base à gauche. La finance et
+l'industrie occupent le haut, la santé, la consommation de base et
+l'immobilier le bas. Mais les nuages des secteurs se recouvrent
+largement. Le rapport de corrélation $\eta^2$ entre les coordonnées des
+actions et le secteur vaut 0,23 sur l'axe 1 et 0,30 sur l'axe 2. Sur ces
+deux axes, 70 à 77~\% de la variance des positions se joue à l'intérieur
+des secteurs.
+
+\enclair{le secteur donne une tendance : on sait à peu près de quel côté
+de la carte se trouve une action de la santé ou de la technologie. Mais
+deux actions d'un même secteur peuvent être plus éloignées que deux
+actions de secteurs différents. Seule l'énergie forme un groupe à part,
+défini par le pétrole.}
+
+\paragraph{Individus influents.}
+Une action contribue en moyenne pour $100/483 = 0{,}21$~\% à chaque axe.
+Six actions dépassent dix fois cette moyenne sur l'axe 1 ou l'axe 2, comme
+Supermicro, qui atteint 5,5~\% sur l'axe 1. Les passer en individus
+supplémentaires ne change à peu près rien (inertie cumulée de 77,4~\%
+contre 77,3~\%, coordonnées corrélées à plus de 0,997). Le passage au
+logarithme n'est donc pas nécessaire. Sur l'axe 3, les fortes
+contributions viennent des pétrolières et traduisent l'effet du secteur
+lui-même (choix~\ref{c:log} et~\ref{c:influents}).
+
+% ======================================================================
+\section{Classification}
+\label{sec:clustering}
+
+\begin{resultat}
+La classification dégage cinq profils de risque, décrits au
+tableau~\ref{tab:classes}. Ils recoupent les secteurs (V de Cramér 0,57)
+sans les reproduire. En effet, 46,8~\% des actions ne sont pas dans la
+classe la plus fréquente de leur secteur, contre 61,4~\% si les classes
+étaient attribuées au hasard. L'énergie est le seul secteur qui ait sa
+propre classe, avec 90,5~\% de ses actions chez les « pétrolières ». Avec
+les services aux collectivités (83,3~\% chez les « calmes »), c'est l'un
+des deux secteurs les plus homogènes.
+\end{resultat}
+
+\paragraph{Démarche.}
+Nous suivons le compromis du cours, qui associe une classification
+ascendante hiérarchique (CAH), pour choisir le nombre de classes, et les
+k-means, pour l'améliorer. La CAH part d'autant de classes que d'actions
+et fusionne pas à pas les plus proches. Les k-means partent ensuite des
+centres de ses classes. Ils réaffectent chaque action au centre le plus
+proche, recalculent les centres et recommencent jusqu'à ce que plus rien
+ne bouge. La CAH utilise la distance euclidienne et la méthode de Ward,
+qui fusionne à chaque étape les deux classes dont la réunion augmente le
+moins l'inertie intra-classe. Elle porte sur les six variables actives
+centrées-réduites plutôt que sur les trois axes de l'ACP, pour que la
+sensibilité au taux, représentée à 47~\% seulement sur ces axes, garde
+tout son poids (choix~\ref{c:clasvar}).
+
+\paragraph{Nombre de classes.}
+Le critère est le rapport $R^2$ = inertie inter-classes / inertie totale,
+qui mesure la part de la dispersion des actions expliquée par la
+partition. Les deux lectures concordent (figure~\ref{fig:dendro}, en
+annexe~\ref{sec:correlations}). Sur le dendrogramme, la hauteur d'une
+fusion mesure la hausse de l'inertie intra-classe qu'elle provoque. Un
+grand saut signale que l'on réunit deux groupes bien distincts. Le
+plus grand est celui de la fusion finale, de 2 classes à 1 (34,1 contre
+23,8). Couper en deux séparerait cependant les actions risquées des
+actions calmes, sans rien dire des sensibilités. Vient ensuite le passage
+de 5 classes à 4. Réunir deux des cinq classes coûte 21,3, contre 14,0
+pour passer de six classes à cinq. Sur la courbe du $R^2$, le passage à
+5 classes apporte encore 0,078, puis chaque classe supplémentaire
+n'apporte plus qu'environ 0,03. Nous retenons $k = 5$, sans référence au
+nombre de secteurs (choix~\ref{c:k}) ; au-delà, ajouter des groupes
+n'apporte plus grand-chose, et en deçà on réunirait des actions très
+différentes. Lancés depuis les centres des classes de la CAH, les
+k-means font passer le $R^2$ de 0,468 à 0,512 en déplaçant 89 actions.
+Avec 50 départs aléatoires, ils atteignent 0,514 et classent 88,8~\% des
+actions de la même façon. Les différences portent surtout sur la
+frontière entre les classes 2 et 3 (choix~\ref{c:consolidation}).
+
+
+\paragraph{Portrait des classes.}
+Le tableau~\ref{tab:classes} donne les moyennes de chaque classe, dont le
+nom résume ce qui l'écarte de la moyenne.
+
+\begin{table}[htb]
+\centering
+\caption{Moyennes des variables actives et du rendement (variable
+supplémentaire) dans chaque classe.}
+\label{tab:classes}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Classe & Effectif & Bêta & Vol. idio. & Perte max & Sens. & Sens. & Sens. & Rendement \\
+ & & & (\%) & (\%) & taux & pétrole & dollar & (\%/an) \\
+\midrule
+1 Suiveuses du marché & 141 & 1,12 & 24,6 & 33,4 & 1,50 & 0,02 & 0,11 & 24,9 \\
+2 Chahutées & 98 & 0,80 & 30,2 & 47,9 & $-2{,}57$ & 0,03 & $-0{,}66$ & $-0{,}7$ \\
+3 Calmes & 177 & 0,49 & 20,1 & 24,8 & $-2{,}58$ & $-0{,}02$ & $-0{,}16$ & 10,7 \\
+4 Très risquées & 46 & 1,75 & 42,8 & 54,6 & 0,97 & 0,06 & 0,17 & 47,6 \\
+5 Pétrolières & 21 & 0,83 & 28,9 & 40,2 & 1,21 & 0,53 & 0,03 & 4,9 \\
+\midrule
+Ensemble & 483 & 0,87 & 26,0 & 35,5 & $-0{,}88$ & 0,03 & $-0{,}14$ & 15,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Suiveuses du marché} : bêta un peu supérieur à 1, risque
+    propre moyen, gain quand les taux et le dollar montent.
+  \item \textbf{Chahutées} : bêta modéré, fortes chutes (perte maximale
+    de 48~\% en moyenne) et nette baisse quand le dollar ou les taux
+    montent ; rendement moyen proche de zéro sur la période.
+  \item \textbf{Calmes} : bêta de 0,49, risque propre et chutes les plus
+    faibles. On y trouve 83,3~\% des services aux collectivités, 65,7~\%
+    de la consommation de base et 63,3~\% de l'immobilier. Cette classe
+    est, en profil de risque, l'image des secteurs défensifs vus sur
+    l'axe 2.
+  \item \textbf{Très risquées} : bêta de 1,75, risque propre et pertes
+    maximales les plus élevés.
+  \item \textbf{Pétrolières} : seule classe sensible au pétrole.
+\end{itemize}
+
+La classe explique en moyenne 51~\% de la variance des six variables
+actives (c'est le $R^2$ de la partition), le secteur 29~\%
+(partie~\ref{sec:quantiquali}). Comparer directement ces deux chiffres
+serait inéquitable, puisque les classes sont construites pour maximiser
+ce $R^2$, et pas le secteur. Nous rapportons donc le secteur à deux
+références. La première est le hasard. Une partition en 11 groupes tirée
+au hasard expliquerait en moyenne $(k-1)/(n-1) = 2{,}1$~\%. Sur 2~000
+répartitions aléatoires des secteurs entre les actions, aucune ne dépasse
+4,0~\%, loin des 29~\% du secteur (annexe~\ref{sec:correlations}). La
+seconde est la meilleure partition en 11 groupes trouvée par les k-means
+(50 départs), qui explique 66,3~\%. Le secteur en capte 43,6~\%. L'écart
+vient surtout du risque propre ($\eta^2$ de 0,60 avec les classes, 0,12
+avec le secteur) et de la perte maximale (0,58 contre 0,10). Le secteur
+explique un peu mieux la sensibilité au taux (0,36 contre 0,29).
+
+\enclair{les cinq classes rangent les actions d'après leur comportement :
+calmes, suiveuses du marché, chahutées, très risquées ou liées au
+pétrole. Le secteur fait bien mieux que le hasard, mais capte un peu
+moins de la moitié de ce que capterait un découpage en autant de groupes
+construit sur les données ; il manque surtout le risque propre.}
+
+\paragraph{Classes et secteurs.}
+Le tableau~\ref{tab:classesecteur} croise les deux classements. Avec
+637,4 pour 40 degrés de liberté, le $\chi^2$ dépasse de loin le seuil de
+55,8. Le V de Cramér atteint 0,57, contre 0,2 pour les croisements de la
+partie~\ref{sec:qualiquali}. Or 20 cases sur 55 ont un effectif théorique
+inférieur à 5. Regrouper des secteurs, comme le prévoit le cours,
+fausserait la question posée. Nous avons donc vérifié la conclusion par
+une p-valeur obtenue par simulation. Aucun des 10~000 tableaux tirés sous
+l'hypothèse d'indépendance n'en est aussi éloigné que le nôtre, d'où
+$p \le 1/10\,001$, la plus petite valeur possible avec ce nombre de
+tirages (choix~\ref{c:khi2sim}). Le lien entre classes et secteurs ne
+doit rien au hasard, sans être parfait pour autant.
+
+\begin{table}[htb]
+\centering
+\caption{Répartition des actions de chaque secteur entre les classes, en
+\% de l'effectif du secteur (profils lignes). En gras, la classe
+majoritaire du secteur.}
+\label{tab:classesecteur}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Secteur (effectif) & Suiveuses & Chahutées & Calmes & Très risquées & Pétrolières \\
+\midrule
+Consommation de base (35) & 2,9 & 28,6 & \textbf{65,7} & 2,9 & 0,0 \\
+Consommation discrétionnaire (47) & \textbf{29,8} & 29,8 & 27,7 & 12,8 & 0,0 \\
+Énergie (21) & 0,0 & 0,0 & 9,5 & 0,0 & \textbf{90,5} \\
+Finance (76) & \textbf{53,9} & 9,2 & 31,6 & 5,3 & 0,0 \\
+Immobilier (30) & 3,3 & 33,3 & \textbf{63,3} & 0,0 & 0,0 \\
+Industrie (76) & \textbf{50,0} & 9,2 & 35,5 & 5,3 & 0,0 \\
+Matériaux (25) & 16,0 & 32,0 & \textbf{40,0} & 4,0 & 8,0 \\
+Santé (57) & 5,3 & \textbf{52,6} & 40,4 & 1,8 & 0,0 \\
+Services aux collectivités (30) & 3,3 & 6,7 & \textbf{83,3} & 6,7 & 0,0 \\
+Services de communication (18) & \textbf{44,4} & 27,8 & 22,2 & 5,6 & 0,0 \\
+Technologies de l'information (68) & \textbf{44,1} & 7,4 & 10,3 & 38,2 & 0,0 \\
+\midrule
+Ensemble (483) & 29,2 & 20,3 & 36,6 & 9,5 & 4,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Actions hors de la classe majoritaire de leur secteur.}
+Une action est \textbf{hors de la classe majoritaire de son secteur} si
+sa classe n'est pas la plus fréquente parmi les actions de son secteur
+(choix~\ref{c:horssecteur}). C'est le cas de 226 actions, soit 46,8~\%.
+Pour juger ce chiffre, nous faisons un \textbf{test par permutation}. Les
+classes sont redistribuées 2~000 fois au hasard entre les actions, à
+taille constante, et la part est recalculée à chaque fois. Elle vaut alors
+61,4~\% en moyenne (de 59,4 à 62,9~\% dans 95~\% des tirages), et jamais
+moins de 57,6~\%. Les classes collent bien plus aux secteurs que le
+hasard (annexe~\ref{sec:correlations}). La part observée dépend aussi de
+l'homogénéité des secteurs. L'énergie (90,5~\% dans une même classe), les
+services aux collectivités (83,3~\%) et la consommation de base (65,7~\%)
+sont homogènes. La consommation discrétionnaire se répartit au contraire
+à parts presque égales entre trois classes, et les technologies de
+l'information se partagent entre suiveuses (44,1~\%) et très risquées
+(38,2~\%). Voici trois exemples d'actions éloignées du profil de leur
+secteur.
+\begin{itemize}
+  \item CF Industries et Mosaic, deux producteurs d'engrais
+    classés en matériaux, rejoignent les 19 actions de l'énergie dans la
+    classe des pétrolières (sensibilités au pétrole de 0,46 et 0,35).
+  \item Constellation Energy et Vistra, deux producteurs d'électricité,
+    appartiennent au secteur le plus concentré dans la classe des calmes.
+    Leurs bêtas (1,52 et 1,69) et leurs volatilités idiosyncratiques
+    (44,0 et 46,6~\%) les placent pourtant parmi les très risquées, aux
+    côtés de 26 actions des technologies de l'information.
+  \item Kinder Morgan et Williams, deux exploitants de gazoducs
+    classés en énergie, réagissent peu au pétrole (0,18 et 0,15, contre
+    0,53 en moyenne pour les pétrolières) et rejoignent les calmes.
+\end{itemize}
+
+\enclair{le secteur et le profil de risque se recoupent, mais près
+d'une action sur deux n'a pas le profil le plus fréquent de son secteur. Un
+fabricant d'engrais a le profil d'une pétrolière, un producteur
+d'électricité celui des actions très risquées.}
+
+% ======================================================================
+\section{Le secteur suffit-il à repérer les actions qui bougent ensemble ?}
+\label{sec:finance}
+
+\begin{resultat}
+Le secteur reste le meilleur résumé des actions qui bougent ensemble, mais
+il ne capte pas tout : des actions de secteurs différents ayant le même
+profil de risque bougent aussi ensemble, surtout les actions calmes (faible
+bêta, faible risque propre). Ce lien ne s'explique pas, pour l'essentiel,
+par le taux 10 ans ; il pourrait refléter un facteur commun aux actions
+défensives, hypothèse que nous n'avons pas testée.
+\end{resultat}
+
+\paragraph{Mesure.}
+Deux actions « bougent ensemble » quand leurs rendements sont corrélés.
+C'est ce qui compte pour diversifier, car un portefeuille d'actions très
+corrélées monte et baisse d'un bloc. Nous calculons la corrélation des
+rendements journaliers des 116~403 paires d'actions. Le marché, qui
+entraîne presque toutes les actions dans le même sens, produit une grande
+partie de ces corrélations. Nous les recalculons donc sur les
+\emph{résidus} du modèle de marché, soit ce qui reste du rendement de
+chaque action après retrait de la part expliquée par son bêta. Les
+paires sont ensuite rangées selon ce que les deux actions ont en commun
+(tableau~\ref{tab:paires} ; distributions en
+annexe~\ref{sec:correlations}, figure~\ref{fig:paires}).
+
+\begin{table}[htb]
+\centering
+\caption{Corrélation moyenne entre les rendements journaliers de deux
+actions, selon ce qu'elles ont en commun. Dernière colonne : classes
+construites sur 2023-2024, corrélations mesurées sur 2025 ; les nombres de
+paires y diffèrent un peu, car les classes 2023-2024 ne sont pas les
+mêmes.}
+\label{tab:paires}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{2023-2025} & 2025 \\
+\cmidrule(lr){3-4}\cmidrule(l){5-5}
+Les deux actions ont\ldots & Paires & Rendements & Résidus & Résidus \\
+ & & bruts & & (hors échantillon) \\
+\midrule
+le même secteur et la même classe & 5~073 & 0,43 & 0,266 & 0,271 \\
+le même secteur, une autre classe & 7~710 & 0,31 & 0,127 & 0,134 \\
+la même classe, un autre secteur & 26~371 & 0,29 & 0,132 & 0,150 \\
+ni l'un ni l'autre & 77~249 & 0,21 & 0,039 & 0,050 \\
+\midrule
+Ensemble & 116~403 & 0,25 & 0,076 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Secteur et classe font jeu égal sur les paires mixtes.}
+Sur les résidus, deux actions d'un même secteur et de classes
+différentes (0,127) sont aussi liées que deux actions d'une même classe et
+de secteurs différents (0,132). C'est environ trois fois plus que pour deux
+actions sans rien en commun (0,039). Partager à la fois le secteur et la
+classe rapproche le plus (0,266). Comme ces paires partagent des actions,
+les moyennes ne sont pas indépendantes et les tests habituels ne
+s'appliquent pas. Nous reprenons le test par permutation de la
+partie~\ref{sec:clustering}. Si l'on redistribue 2~000 fois les classes au
+hasard, à taille constante, le 0,132 tombe à 0,062 en moyenne. Avec les
+secteurs redistribués, le 0,127 tombe à 0,047. Aucun tirage n'atteint les
+valeurs observées, d'où $p \le 1/2\,001$ (figure~\ref{fig:permutations}).
+
+\paragraph{Contrôle hors échantillon.}
+Les classes sont construites sur les rendements de 2023-2025, ceux-là
+mêmes dont nous mesurons les corrélations, ce qui pourrait les avantager.
+Nous avons donc refait la comparaison \textbf{hors échantillon} :
+l'outil est construit sur une partie des données et jugé sur une autre,
+qu'il n'a pas vue. Les six variables actives sont
+recalculées sur 2023-2024 (501 séances, 104 semaines). La même règle de
+choix redonne cinq classes, et 71,2~\% des actions retrouvent la classe
+de même nom. Les corrélations sont mesurées sur 2025 seulement
+(250 séances). Le constat tient (dernière colonne du
+tableau~\ref{tab:paires}). La corrélation vaut 0,150 pour une même classe
+et deux secteurs, 0,134 pour un même secteur et deux classes, 0,050 sans
+rien en commun. Les deux premières restent bien au-dessus du hasard
+(0,078 et 0,058, $p \le 1/2\,001$). Avec les classes de 2023-2025, on aurait obtenu
+0,170 au lieu de 0,150. Construire les classes sur les mêmes données
+gonflait un peu l'effet, sans le créer (choix~\ref{c:horsech}).
+
+\paragraph{Un lien porté par les actions calmes.}
+Le 0,132 cache de fortes inégalités. Les paires de calmes en fournissent
+52,4~\%, avec une corrélation de 0,184, et sans elles la moyenne tombe à
+0,074 (hors échantillon : 0,223 et 0,084). On pense d'abord au taux
+10 ans, auquel les calmes sont très sensibles ($-2{,}58$ en moyenne). Mais
+les chahutées le sont autant
+($-2{,}57$), et leurs paires de secteurs différents ne sont liées qu'à
+0,102. Retirer à la fois le marché et la variation du taux, sur les
+rendements hebdomadaires, ne fait d'ailleurs passer le lien des calmes
+que de 0,164 à 0,149. Ce qui rapproche des actions calmes de secteurs
+différents tient donc à autre chose. Nous avançons une hypothèse, sans
+l'avoir testée : un facteur commun aux actions défensives à faible bêta,
+comme le facteur « faible bêta » étudié par Frazzini et Pedersen (2014).
+Les modèles à facteurs reposent sur cette idée, en expliquant les
+mouvements communs des actions par quelques forces partagées plutôt que
+par leur seul secteur (Fama et French, 1993).
+
+Le secteur n'est pas homogène non plus. Hors échantillon, la corrélation
+des paires d'un même secteur et de classes différentes va de 0,311
+(immobilier) à $-0{,}085$ (services aux collectivités, 84 paires).
+Ces dernières paires font toutes intervenir l'un des trois producteurs
+d'électricité classés hors des calmes en 2023-2024 (Constellation Energy,
+NRG Energy, Vistra), dont les résidus ont évolué en 2025 en sens
+contraire de ceux des autres compagnies d'électricité. Si chaque secteur
+et chaque classe comptent pour un, le secteur repasse devant (0,142
+contre 0,122 hors échantillon).
+
+\paragraph{Les groupes d'actions qui bougent ensemble.}
+Reste à classer directement les actions d'après leurs corrélations, sans
+rien dire de leur secteur ni de leur classe. Nous faisons pour cela une
+CAH sur la \textbf{distance de corrélation} $d = \sqrt{2(1-\rho)}$. Elle
+est nulle pour deux actions parfaitement corrélées et d'autant plus
+grande qu'elles bougent indépendamment (Mantegna, 1999). Coupée en cinq
+groupes, comme les classes, cette CAH recoupe davantage les secteurs
+(V de Cramér de 0,805) que les classes de risque (0,574). Hors
+échantillon, sur les corrélations de 2025, l'écart demeure (0,542 contre
+0,403). Les deux tableaux ont la même taille (5 lignes), condition
+nécessaire pour comparer deux V, qui dépendent du nombre de lignes et de
+colonnes (choix~\ref{c:vtaille}).
+
+\enclair{pour savoir quelles actions bougent ensemble, le secteur est le
+meilleur repère. Des actions calmes de secteurs différents évoluent
+pourtant de concert, plus que ne le voudrait le hasard, et ce lien se
+retrouve d'une période à l'autre. Répartir ses actions entre secteurs ne
+garantit pas qu'elles soient indépendantes. Ce constat est
+descriptif, propre à 2023-2025, et ne constitue pas un conseil en
+investissement.}
+
+% ======================================================================
+\section{Limites}
+\label{sec:limites}
+
+\paragraph{Biais de composition.}
+L'échantillon ne contient que les sociétés présentes dans l'indice au
+31/12/2025 (choix~\ref{c:population} et~\ref{c:survivant}). Les 50
+sociétés sorties de l'indice pendant la période en sont absentes. C'est
+le \textbf{biais du survivant}. Comme une société sort souvent de l'indice
+après une forte baisse de son cours, nous supposons, sans l'avoir
+vérifié, que l'échantillon sous-représente les profils les plus chahutés
+et surestime le rendement moyen. À l'inverse, les 40 actions entrées en 2023
+ou après y figurent alors qu'elles sont entrées après une forte hausse
+(biais de sélection à l'entrée, partie~\ref{sec:quantiquali}). S'y
+ajoutent 9 sociétés retirées de la cote en 2026, dont l'historique n'est
+plus disponible chez Yahoo (choix~\ref{c:exclusions}). Le tableau des
+changements de Wikipédia n'étant pas exhaustif, ces chiffres sont des
+ordres de grandeur.
+
+\paragraph{Une seule période.}
+Trois ans de données ne décrivent qu'un seul \textbf{régime} de marché,
+soit une période où le marché garde le même comportement d'ensemble
+(niveau des taux, ampleur des variations). Celui de 2023-2025 combine des
+taux d'intérêt élevés (4,68~\% par an en moyenne pour le taux sans
+risque) et un marché tiré par quelques très grandes valeurs
+technologiques. Il comprend aussi la crise des banques régionales
+américaines de mars 2023, où tombent les pires séances de KeyCorp,
+Huntington Bancshares, Truist et Charles Schwab. Le lien entre risque et
+rendement de la partie~\ref{sec:quantiquanti} est propre à cette
+période. Les sensibilités reposent sur 157 semaines, et sur 104 seulement
+pour le contrôle hors échantillon (choix~\ref{c:sensibilites}). Elles
+sont estimées avec bruit et peuvent changer d'une période à l'autre.
+
+\paragraph{Sources et portée.}
+Les prix viennent de Yahoo Finance, source gratuite mais non officielle,
+et la capitalisation est celle de décembre 2026 (choix~\ref{c:sources}
+et~\ref{c:cap}). L'étude est descriptive : ni conseil en investissement,
+ni prédiction de rendement.
+
+\paragraph{Pistes.}
+D'autres contrôles seraient utiles : 4 ou 6 classes, des paires comparées
+sur les résidus du modèle à quatre facteurs, l'analyse sans les 40
+entrées récentes puis avec une composition reconstituée date par date,
+un test direct d'un facteur défensif de faible bêta, une autre période,
+notamment de baisse.
+
+% ======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Le secteur résume moyennement le profil de risque.}
+En moyenne sur les six indicateurs, il explique 29~\% des écarts entre
+actions, contre 2,1~\% pour un classement tiré au hasard. Il décrit bien
+les expositions communes (pétrole, marché, taux), très peu le risque
+propre et les pertes maximales. Les cinq profils de risque issus de la
+classification recoupent les secteurs. Pourtant, 46,8~\% des actions
+n'ont pas le profil le plus fréquent de leur secteur, contre 61,4~\% si
+les profils étaient distribués au hasard.
+
+\paragraph{Il reste le meilleur repère des mouvements communs.}
+Les actions qui bougent ensemble se regroupent davantage par secteur que
+par profil. Des actions de secteurs différents et de même profil restent
+néanmoins liées, surtout les calmes, et ce lien tient hors échantillon.
+Le taux 10 ans ne l'explique pas pour l'essentiel.
+
+\enclair{le secteur dit surtout avec qui une action bouge, beaucoup moins
+combien elle risque. Ces conclusions valent pour 2023-2025
+(partie~\ref{sec:limites}).}
+
+% ======================================================================
+\clearpage
+\appendix
+
+\FloatBarrier
+\section{Glossaire}
+\label{sec:glossaire}
+
+\begin{description}[leftmargin=0pt, itemsep=2pt, font=\sffamily\bfseries\small\color{titre}]
+  \item[ACP (analyse en composantes principales).] Méthode qui résume de
+    nombreuses variables quantitatives par quelques axes, combinaisons des
+    variables qui conservent le plus possible de leur dispersion (inertie).
+  \item[Action.] Part du capital d'une entreprise, échangée en bourse. Son
+    cours est son prix du moment. On dit aussi une \emph{valeur}.
+  \item[Alpha ($\alpha$).] Ordonnée à l'origine du modèle de marché : le
+    rendement moyen d'une action les jours où le marché ne bouge pas.
+  \item[Aplatissement.] Indicateur de forme : positif quand les jours
+    extrêmes sont plus fréquents que pour une loi normale.
+  \item[Asymétrie.] Indicateur de forme : négative quand les fortes
+    baisses sont plus marquées que les fortes hausses.
+  \item[Bêta.] Pente de la régression des rendements d'une action sur ceux
+    du marché : de combien l'action bouge, en moyenne, quand le marché
+    bouge de 1~\%.
+  \item[Biais du survivant.] Erreur qui consiste à n'étudier que les
+    entreprises encore présentes à la fin de la période, en oubliant
+    celles qui ont disparu ou sont sorties de l'indice.
+  \item[Biais de sélection à l'entrée.] Une action entre dans l'indice
+    parce que sa capitalisation, donc souvent son cours, a déjà monté :
+    l'échantillon compte ainsi des gagnants récents. Lié au biais du
+    survivant, mais distinct.
+  \item[CAH (classification ascendante hiérarchique).] Classification qui
+    part d'autant de classes que d'individus et fusionne pas à pas les
+    deux classes les plus proches ; le dendrogramme en garde la trace.
+  \item[Capitalisation boursière.] Valeur totale d'une entreprise en
+    bourse : nombre d'actions multiplié par leur cours.
+  \item[Contrôle hors échantillon.] Construire un outil (ici, les classes)
+    sur une partie des données et le juger sur une autre, qu'il n'a pas
+    vue.
+  \item[Corrélation au marché.] Corrélation linéaire entre les rendements
+    d'une action et ceux de l'indice.
+  \item[Critère de Kaiser.] En ACP sur données centrées-réduites, garder
+    les axes de valeur propre supérieure à 1, soit ceux qui résument
+    plus qu'une variable à elle seule.
+  \item[Défensif (secteur).] Secteur dont les produits restent achetés
+    quelle que soit la conjoncture (alimentation, santé, électricité) ;
+    ses actions suivent moins le marché.
+  \item[Diagramme quantile-quantile.] Graphique qui place les valeurs
+    observées, rangées, face à celles qu'aurait une loi normale : si la loi
+    est normale, les points forment une droite.
+  \item[Distance de corrélation.] $d = \sqrt{2(1-\rho)}$ : nulle pour deux
+    actions parfaitement corrélées, maximale (2) pour deux actions
+    exactement opposées.
+  \item[Diversification.] Répartir un placement entre de nombreuses
+    actions pour que leurs risques propres se compensent.
+  \item[Dividende.] Part du bénéfice qu'une entreprise reverse à ses
+    actionnaires.
+  \item[Exposition.] Part d'un portefeuille placée dans un secteur, ou
+    sensibilité d'un portefeuille à un facteur.
+  \item[Facteur (modèle à facteurs).] Force commune à de nombreuses
+    actions (marché, taux, pétrole\ldots) ; un modèle à facteurs explique
+    les rendements par quelques-unes de ces forces.
+  \item[Fonds, gérant.] Un fonds est un portefeuille géré pour le compte
+    de nombreux épargnants par un professionnel, le gérant.
+  \item[Indice du dollar.] Valeur du dollar face à un panier de grandes
+    monnaies (euro, yen, livre\ldots).
+  \item[Inertie.] Dispersion totale d'un nuage de points, somme des
+    variances des variables ; elle vaut 6 pour six variables
+    centrées-réduites.
+  \item[k-means.] Classification en $k$ classes fixé à l'avance : chaque
+    individu rejoint le centre le plus proche, les centres sont
+    recalculés, et l'on recommence jusqu'à stabilité.
+  \item[Modèle de marché.] Régression simple des rendements d'une action
+    sur ceux de l'indice ; sa pente est le bêta, ses résidus le risque
+    propre.
+  \item[Perte maximale.] Plus forte baisse du cours depuis un sommet
+    précédent, sur la période.
+  \item[Point de pourcentage.] Écart entre deux taux : un taux qui passe de
+    4~\% à 5~\% monte d'un point.
+  \item[Portefeuille.] Ensemble des placements d'un investisseur.
+  \item[P-valeur simulée.] P-valeur d'un test du $\chi^2$ obtenue en
+    tirant au hasard de nombreux tableaux de mêmes marges sous
+    l'hypothèse d'indépendance ; utile quand des effectifs théoriques
+    sont inférieurs à 5.
+  \item[Prix ajusté.] Prix corrigé des dividendes et des divisions
+    d'actions, pour que les rendements reflètent le gain réel de
+    l'actionnaire.
+  \item[Rapport de corrélation.] Noté $\eta^2$ : part de la variance d'une
+    variable quantitative expliquée par les groupes d'une variable
+    qualitative.
+  \item[Ratio de Sharpe.] Rendement obtenu au-delà du taux sans risque,
+    divisé par la volatilité : le rendement par unité de risque.
+  \item[Régime de marché.] Période où le marché garde le même
+    comportement d'ensemble (niveau des taux, ampleur des variations).
+  \item[Rendement.] Variation relative du prix sur une période (un jour,
+    une semaine). Le rendement annualisé est le gain moyen par an,
+    intérêts composés.
+  \item[S\&P~500.] Indice des quelque 500 plus grandes entreprises cotées
+    aux États-Unis ; il représente ici « le marché ».
+  \item[Secteur GICS.] Classification officielle des entreprises en 11
+    secteurs (\emph{Global Industry Classification Standard}) :
+    consommation de base, consommation discrétionnaire, énergie, finance,
+    immobilier, industrie, matériaux, santé, services aux collectivités,
+    services de communication, technologies de l'information.
+  \item[Sensibilité.] Coefficient d'une régression multiple : réaction
+    moyenne d'une action à un facteur (taux, pétrole, dollar), à marché
+    et autres facteurs inchangés.
+  \item[Taux à 10 ans.] Taux auquel l'État américain emprunte sur 10 ans ;
+    référence de tous les crédits.
+  \item[Taux sans risque.] Rendement d'un placement presque sans risque,
+    ici un prêt de 3 mois à l'État américain (4,68~\% par an en moyenne
+    sur la période).
+  \item[Test par permutation.] On redistribue au hasard les étiquettes
+    (classes ou secteurs) entre les individus, à effectifs constants, et
+    l'on recalcule la statistique : on obtient sa distribution « si les
+    étiquettes ne voulaient rien dire ».
+  \item[V de Cramér.] Mesure du lien entre deux variables qualitatives,
+    tirée du $\chi^2$ et comprise entre 0 (indépendance) et 1 (lien
+    parfait).
+  \item[Volatilité.] Écart-type des rendements, ramené à l'année : mesure
+    de l'agitation du cours.
+  \item[Volatilité idiosyncratique.] Écart-type annualisé des résidus du
+    modèle de marché : le risque propre à l'entreprise, que la
+    diversification réduit.
+  \item[WTI.] \emph{West Texas Intermediate}, le pétrole brut de
+    référence aux États-Unis.
+\end{description}
+
+\FloatBarrier
+\section{Figures complémentaires}
+\label{sec:correlations}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{univ_box.pdf}
+  \caption{Boîtes de Tukey des six variables actives (483 actions).
+  Les traits orange marquent les moustaches $m$ et $M$ du cours ; les points
+  au-delà sont les valeurs atypiques.}
+  \label{fig:box}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{biv_correlations.pdf}
+  \caption{Matrice des corrélations linéaires des 12 variables (483
+  actions). Bleu : corrélation positive ; orange : négative. Les traits
+  séparent les 6 variables actives (en haut à gauche) des 6 variables
+  supplémentaires.}
+  \label{fig:cor}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{biv_eta2_secteur.pdf}
+  \caption{Rapport de corrélation $\eta^2$ entre chaque variable et le
+  secteur GICS (483 actions), du plus grand au plus petit. Bleu foncé :
+  variables actives ; bleu clair : variables supplémentaires.}
+  \label{fig:eta2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{biv_box_secteur.pdf}
+  \caption{Boîtes de Tukey par secteur des deux variables actives aux
+  rapports de corrélation extrêmes : la sensibilité au pétrole, la plus
+  liée au secteur, et la volatilité idiosyncratique, l'une des moins
+  liées. Secteurs rangés par sensibilité au pétrole médiane ; trait
+  orange : médiane de l'ensemble.}
+  \label{fig:boxsecteur}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{clas_dendro_r2.pdf}
+  \caption{À gauche, dendrogramme de la CAH (méthode de Ward) coupé en
+  cinq classes. À droite, rapport inertie inter / inertie totale selon le
+  nombre de classes, pour la CAH et pour les k-means.}
+  \label{fig:dendro}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{div_correlations.pdf}
+  \caption{Distribution des corrélations entre deux actions selon ce
+  qu'elles ont en commun (2023-2025) ; losanges : moyennes. À droite,
+  l'effet commun du marché est retiré.}
+  \label{fig:paires}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{rob_permutations.pdf}
+  \caption{Tests par permutation (2~000 tirages, effectifs des groupes
+  conservés). Histogrammes : valeurs obtenues en redistribuant au hasard
+  les classes (trois premiers graphiques) ou les secteurs (dernier). En
+  haut à droite, classes 2023-2024 et corrélations 2025 (hors échantillon) ;
+  trait orange : valeur observée. Aucun tirage n'atteint la valeur
+  observée.}
+  \label{fig:permutations}
+\end{figure}
+
+Les deux graphiques du haut de la figure~\ref{fig:permutations} portent
+sur la corrélation moyenne des résidus entre deux actions de même classe
+et de secteurs différents. Sur 2023-2025, elle vaut 0,132, contre 0,062 en
+moyenne sous le hasard. Hors échantillon, elle vaut 0,150, contre 0,078.
+En bas à gauche, la part des actions hors de la classe majoritaire de
+leur secteur est de 46,8~\%, contre 61,4~\% sous le hasard. En bas à
+droite, la moyenne des $\eta^2$ des six variables actives avec le secteur
+atteint 28,9~\%, contre 2,1~\% en moyenne et au plus 4,0~\% sur les
+2~000 tirages.
+
+\FloatBarrier
+\section{Diagnostic des résidus des deux régressions}
+\label{sec:residus}
+
+\paragraph{Rendement et volatilité.}
+La droite des moindres carrés est
+$\widehat{R} = -15{,}3 + 1{,}05\,\sigma$. Les résidus ont une moyenne
+nulle. Leur écart-type passe cependant de 11,4 à 37,4 points entre le
+tiers des valeurs ajustées les plus faibles et le tiers le plus élevé.
+L'hypothèse de variance constante n'est donc pas respectée. Régresser le
+rendement logarithmique $\ln(1+R)$ sur $\ln \sigma$ ne corrige pas ce
+défaut (écart-type de 0,103 à 0,266) et réduit le $R^2$ à 0,065. Nous
+gardons le modèle linéaire, dont nous lisons la pente avec prudence. Sur
+les 18 atypiques, 11 ont un fort levier ; sans eux, la pente passe de
+1,05 à 0,57.
+
+\paragraph{Bêta et volatilité.}
+La dispersion des résidus augmente modérément (écart-type de 0,247 à
+0,362 d'un tiers des valeurs ajustées à l'autre).
+
+\paragraph{Normalité.}
+La figure~\ref{fig:qqplot} compare les résidus standardisés à la loi
+normale. Pour la régression du rendement, 3,7~\% des résidus sortent de
+$[-2\,;\,2]$, alors que la loi normale en prévoit 4,6~\%. Leurs quantiles
+à 1~\% et 99~\% valent $-2{,}05$ et 2,58, contre $\pm 2{,}33$ pour la loi
+normale. La queue droite est donc plus épaisse, quelques actions ayant
+rapporté bien plus que prévu. Pour la régression du bêta, 3,5~\% des
+résidus sortent de $[-2\,;\,2]$, avec des quantiles de $-2{,}90$ et 1,83.
+Ici, c'est la queue gauche qui est plus épaisse. Elle regroupe les
+actions dont le bêta est bien plus faible que ne le laisse attendre leur
+volatilité, parce que leur risque est surtout propre.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{biv_qqplot.pdf}
+  \caption{Diagrammes quantile-quantile des résidus standardisés des deux
+  régressions (483 actions) ; droite orange : loi normale.}
+  \label{fig:qqplot}
+\end{figure}
+
+\FloatBarrier
+\clearpage
+\section{Choix méthodologiques techniques}
+\label{sec:choixtech}
+
+Ces choix, pris au fil de l'analyse, sont justifiés dans le texte à
+l'endroit où ils interviennent. La numérotation prolonge celle du
+tableau~\ref{tab:choix}.
+
+\begin{table}[H]
+\centering
+\caption{Choix méthodologiques techniques (1) : conventions de calcul.}
+\label{tab:choixtech0}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.6cm}LLLL@{}}
+\entetechoix
+\choix{c:annualisation} & Annualisation sur 252 séances
+  & Convention de marché la plus courante
+  & Nombre exact de séances (environ 250 par an ici)
+  & Grandeurs annuelles un peu gonflées, du même facteur pour toutes les
+  actions : aucun classement ne change \\
+\choix{c:frequences} & Deux fréquences : journalière (bêta, risque
+  propre, perte maximale, paires) et hebdomadaire (sensibilités)
+  & Les marchés des taux, du pétrole et des changes ne ferment pas à la
+  même heure que la bourse ; le bêta reste à la fréquence des volatilités
+  & Tout en hebdomadaire (157 points seulement)
+  & Deux bêtas : seul le bêta journalier est conservé \\
+\choix{c:irx} & Taux sans risque : moyenne du taux à 3 mois (\texttt{\textasciicircum IRX})
+  & Taux court de l'État américain, référence habituelle
+  & Taux 10 ans, d'échéance trop longue
+  & \texttt{\textasciicircum IRX} est un taux d'escompte, légèrement inférieur au rendement
+  réel ; seul le Sharpe, supplémentaire, en dépend \\
+\choix{c:petrole} & Pétrole : contrat à terme le plus proche (CL=F)
+  & Série de référence du WTI disponible chez Yahoo
+  & Prix au comptant
+  & Petits sauts possibles aux changements de contrat, non corrigés \\
+\choix{c:terciles} & Seuils des terciles de capitalisation : quantiles
+  d'ordre 1/3 et 2/3 (27,1 et 75,8~Md\$)
+  & Bornes utilisées par \texttt{cut()}
+  & Plus grande valeur observée de la classe (75,5~Md\$)
+  & Deux définitions possibles ; une seule retenue partout \\
+\choix{c:cotation} & Bourse de cotation écartée des qualitatives
+  & Une requête par société (501) pour 250 requêtes par jour dans le plan
+  gratuit de la source testée
+  & Variable qualitative supplémentaire
+  & Une qualitative de moins \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Choix méthodologiques techniques (2) : analyses univariée et
+bivariées.}
+\label{tab:choixtech}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.6cm}LLLL@{}}
+\entetechoix
+\choix{c:atypiques} & Valeurs atypiques gardées (partie~\ref{sec:univariee})
+  & Événements réels, pas d'erreurs ; 58 actions (12~\%) atypiques sur au
+  moins une variable active
+  & Suppression
+  & Quelques actions pèseront fort sur les axes de l'ACP \\
+\choix{c:log} & Pas de transformation logarithmique
+  (partie~\ref{sec:univariee})
+  & Asymétries modérées ; données centrées-réduites pour l'ACP
+  & Log de la volatilité idiosyncratique et de la perte maximale
+  & Contrôle fait en ACP (choix~\ref{c:influents}) : axes inchangés sans
+  les actions les plus influentes \\
+\choix{c:levier} & Observation influente : résidu standardisé hors de
+  $[-2\,;\,2]$ et levier supérieur à $4/n$, soit deux fois le levier
+  moyen $2/n$ (partie~\ref{sec:quantiquanti})
+  & Le cours confirme les atypiques par le levier sans fixer de seuil ;
+  $4/n$ est un repère usuel
+  & Résidus seuls ; seuil $6/n$
+  & Le nombre d'atypiques influents dépend du seuil \\
+\choix{c:prevision} & Pas de prévision du rendement (point~7 appliqué au
+  bêta seulement)
+  & Étude descriptive, sans prédiction de rendement ; $R^2$ de 0,15
+  & Prévision du rendement
+  & Point~7 illustré sur le bêta \\
+\choix{c:etarobuste} & $\eta^2$ calculé sur toutes les actions, y compris
+  les atypiques (partie~\ref{sec:quantiquali})
+  & Sans eux, $\eta^2$ change peu, sauf pour le pétrole (0,58 $\to$ 0,16),
+  dont les atypiques sont les pétrolières
+  & $\eta^2$ sans les atypiques
+  & L'$\eta^2$ du pétrole dépend d'un seul secteur \\
+\choix{c:regroupement} & Ancienneté regroupée en 2 classes pour le
+  $\chi^2$ (partie~\ref{sec:qualiquali})
+  & Avec 3 classes, 8 effectifs théoriques sur 33 sous 5 (minimum 1,49) ;
+  avec 2 classes, minimum 6,86
+  & Garder 3 classes
+  & Les entrées récentes ne sont plus isolées dans ce test \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Choix méthodologiques techniques (3) : ACP et classification.}
+\label{tab:choixtech2}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.6cm}LLLL@{}}
+\entetechoix
+\choix{c:axes} & ACP : trois axes retenus (partie~\ref{sec:acp})
+  & 77,3~\% de l'inertie (repère de 70~\% du cours) ; axe 3 gardé malgré
+  une valeur propre de 0,92 $< 1$, pour son sens net (pétrole)
+  & Deux axes (valeurs propres $> 1$, 61,9~\%) ; quatre axes (coude après
+  l'axe 4, 90,6~\%)
+  & Sensibilité au taux représentée à 47~\% seulement sur les trois axes \\
+\choix{c:influents} & ACP : actions de contribution supérieure à 10 fois la
+  moyenne sur les axes 1 ou 2 testées en individus supplémentaires
+  & Démarche du cours ; 6 actions concernées ; inertie cumulée 77,4~\%
+  contre 77,3~\%, coordonnées corrélées à plus de 0,997
+  & Les retirer définitivement ; inclure les pétrolières de l'axe 3
+  & ACP complète conservée ; l'axe 3 reste porté par un seul secteur \\
+\choix{c:clasvar} & Classification sur les 6 variables actives
+  centrées-réduites (partie~\ref{sec:clustering})
+  & Toute l'information, dont le taux (47~\% seulement sur 3 axes)
+  & Classification sur les coordonnées des 3 premiers axes
+  & Partition un peu moins lisible sur les plans de l'ACP \\
+\choix{c:k} & 5 classes
+  & Plus grand saut du dendrogramme après la fusion finale (21,3 contre
+  14,0) ; dernier gain notable du $R^2$ (+0,078)
+  & 2 classes (saut de la fusion finale : risquées contre calmes
+  seulement) ; 4 ou 6 classes ; 11 classes, comme les secteurs
+  & $R^2$ de 0,512 : la moitié de l'inertie reste dans les classes \\
+\choix{c:consolidation} & k-means initialisés aux centres de la CAH
+  & Compromis du cours ; $R^2$ 0,468 $\to$ 0,512
+  & k-means à départs aléatoires ($R^2$ 0,514)
+  & 88,8~\% d'accord ; frontière chahutées / calmes instable \\
+\choix{c:khi2sim} & $\chi^2$ classes $\times$ secteurs complété par une
+  p-valeur simulée (10~000 tirages)
+  & 20 cases sur 55 sous 5 ; regrouper des secteurs fausserait la question
+  & Regroupement de secteurs
+  & $p \le 1/10\,001$ : plancher fixé par le nombre de tirages \\
+\choix{c:horssecteur} & « Hors de la classe majoritaire de son secteur »
+  : classe différente de la plus fréquente du secteur
+  & Définition simple ; repère du hasard par permutation (61,4~\%)
+  & « Hors secteur », qui suggère un mauvais classement ; distance au
+  centre de la classe du secteur
+  & Part élevée dans les secteurs hétérogènes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Choix méthodologiques techniques (4) : actions qui bougent
+ensemble (partie~\ref{sec:finance}).}
+\label{tab:choixtech3}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.6cm}LLLL@{}}
+\entetechoix
+\choix{c:paires} & Corrélations entre paires sur rendements journaliers,
+  brutes puis sur les résidus du modèle de marché
+  & Même fréquence que le bêta ; les résidus retirent le mouvement commun
+  du marché
+  & Rendements hebdomadaires (157 points seulement)
+  & Corrélations journalières un peu atténuées par les décalages de
+  cotation \\
+\choix{c:permut} & Référence du hasard par permutation (2~000 tirages,
+  effectifs conservés)
+  & Les paires partagent des actions : pas de test classique applicable
+  & Formule théorique
+  & $p \le 1/2\,001$ : plancher fixé par le nombre de tirages \\
+\choix{c:horsech} & Contrôle hors échantillon : classes sur 2023-2024,
+  corrélations sur 2025, même règle de choix de $k$
+  & Les classes de 2023-2025 sont construites sur les rendements mêmes
+  dont on mesure les corrélations
+  & Moitiés de semaines paires et impaires, sur la même période
+  & Sensibilités sur 104 semaines seulement, plus bruitées \\
+\choix{c:vtaille} & V de Cramér comparés sur des tableaux de même taille
+  (CAH sur les corrélations coupée en 5 groupes)
+  & Le V dépend du nombre de lignes et de colonnes
+  & Coupe en 11 groupes (tableaux 11 $\times$ 11 et 11 $\times$ 5, non
+  comparables)
+  & Résultat lié au nombre de groupes choisi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Références}
+\label{sec:references}
+
+\begin{description}[leftmargin=0pt, itemsep=2pt, font=\normalfont]
+  \item Fama, E. F. et French, K. R. (1993). Common risk factors in the
+    returns on stocks and bonds. \emph{Journal of Financial Economics},
+    33(1), 3-56.
+  \item Frazzini, A. et Pedersen, L. H. (2014). Betting against beta.
+    \emph{Journal of Financial Economics}, 111(1), 1-25.
+  \item Mantegna, R. N. (1999). Hierarchical structure in financial
+    markets. \emph{European Physical Journal B}, 11, 193-197.
+  \item MSCI et S\&P Dow Jones Indices (2024). \emph{Global Industry
+    Classification Standard (GICS) Methodology}, édition d'août 2024.
+  \item Sharpe, W. F. (1963). A simplified model for portfolio analysis.
+    \emph{Management Science}, 9(2), 277-293.
+  \item Sharpe, W. F. (1964). Capital asset prices: a theory of market
+    equilibrium under conditions of risk. \emph{Journal of Finance},
+    19(3), 425-442.
+  \item Wikipédia, « List of S\&P 500 companies », révision
+    n\textsuperscript{o}~1329075976 du 23/12/2025, licence CC~BY-SA.
+\end{description}
+
+\FloatBarrier
+\clearpage
+\section{Code et reproductibilité}
+\label{sec:annexe}
+
+Le code est écrit en R~4.6.1, avec le paquet \texttt{FactoMineR}~2.18
+pour l'ACP et \texttt{quantmod} pour le téléchargement ; les graphiques
+sont en R de base. Les scripts se lancent depuis la racine du projet, dans
+l'ordre de leur numéro. Chacun enregistre ses chiffres dans
+\texttt{resultats/} et ses graphiques dans \texttt{figures/}. Tout chiffre
+du rapport vient de ces fichiers.
+
+Les prix bruts et les rendements journaliers ne sont pas publiés, car
+leur redistribution n'est pas autorisée. Seul \texttt{actions.csv}, qui
+contient les indicateurs calculés, est publié. Les scripts 02 à 07
+tournent donc directement, alors que 08 et 09 demandent de relancer
+d'abord 00 et 01.
+
+Le tableau~\ref{tab:scripts} décrit le rôle de chaque script.
+
+\begin{table}[H]
+\centering
+\caption{Scripts R, à lancer dans l'ordre depuis la racine du projet.}
+\label{tab:scripts}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Script & Rôle \\
+\midrule
+\texttt{00\_telechargement.R} & Liste figée des composants (Wikipédia),
+  prix ajustés et séries de marché (Yahoo), capitalisation ; reprend là où
+  il s'est arrêté \\
+\texttt{01\_preparation.R} & Exclusions, rendements, calcul des
+  indicateurs ; produit \texttt{actions.csv} et les rendements
+  journaliers \\
+\texttt{02\_univariee.R} & Résumés, boîtes de Tukey, terciles
+  (partie~\ref{sec:univariee}) \\
+\texttt{03\_quanti\_quanti.R} & Corrélations et régressions simples
+  (partie~\ref{sec:quantiquanti}, annexe~\ref{sec:residus}) \\
+\texttt{04\_quanti\_quali.R} & Rapports de corrélation $\eta^2$
+  (partie~\ref{sec:quantiquali}) \\
+\texttt{05\_quali\_quali.R} & $\chi^2$ et V de Cramér
+  (partie~\ref{sec:qualiquali}) \\
+\texttt{06\_acp.R} & ACP et contrôle des actions influentes
+  (partie~\ref{sec:acp}) \\
+\texttt{07\_classification.R} & CAH, k-means, classes et secteurs
+  (partie~\ref{sec:clustering}) \\
+\texttt{08\_diversification.R} & Corrélations entre paires, CAH sur la
+  distance de corrélation (partie~\ref{sec:finance}) \\
+\texttt{09\_hors\_echantillon.R} & Contrôle hors échantillon,
+  permutations, test du taux, V à tableaux de même taille
+  (partie~\ref{sec:finance}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

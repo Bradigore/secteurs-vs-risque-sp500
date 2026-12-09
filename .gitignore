@@ -1,0 +1,31 @@
+# Secrets : la clé FMP ne doit jamais être suivie
+.Renviron
+# Copies de sauvegarde d'éditeur (ex. .Renviron~), qui peuvent contenir la clé
+*~
+
+# Configuration locale de Claude Code et skills : jamais sur GitHub
+.claude/
+
+# Données brutes : redistribution interdite (conditions Yahoo / FMP),
+# recréées par scripts/00_telechargement.R
+donnees/brut/
+# Rendements journaliers : trop proches des prix Yahoo, recréés par 01_preparation.R
+donnees/traitees/rendements_journaliers.rds
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Fichiers auxiliaires de LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+donnees/traitees/acp.rds
+donnees/traitees/classes.rds
+donnees/traitees/classes_2023_2024.rds
+
+# Objets R intermédiaires (recréés par 06 et 07 à partir de actions.csv)
+donnees/traitees/*.rds

@@ -1,0 +1,83 @@
+[1] 751 483
+Écart maximal avec les bêtas de actions.csv : 9.77e-15 
+
+--- Corrélation moyenne entre deux actions (rendements journaliers) ----
+                            paires  brut residus
+Même secteur et même classe   5073 0.429   0.266
+Même secteur, autre classe    7710 0.312   0.127
+Même classe, autre secteur   26371 0.289   0.132
+Ni l'un ni l'autre           77249 0.212   0.039
+
+Regroupements demandés :
+                           paires  brut residus
+Même secteur                12783 0.359   0.182
+Même classe, autre secteur  26371 0.289   0.132
+Ni l'un ni l'autre          77249 0.212   0.039
+             paires  brut residus
+Autre classe  84959 0.221   0.047
+Même classe   31444 0.311   0.153
+Ensemble des paires : 116403 ; corrélation moyenne brute = 0.245 ; résidus = 0.076 
+
+Résidus, paires de même classe et de secteurs différents, par classe :
+    1     2     3     4     5 
+0.062 0.102 0.184 0.041 0.293 
+Résidus, paires de même secteur, par secteur :
+   Services aux collectivités                       Énergie 
+                        0.513                         0.494 
+                   Immobilier          Consommation de base 
+                        0.430                         0.259 
+                      Finance                     Matériaux 
+                        0.222                         0.181 
+                        Santé                     Industrie 
+                        0.155                         0.148 
+ Consommation discrétionnaire     Services de communication 
+                        0.125                         0.079 
+Technologies de l'information 
+                        0.068 
+
+--- CAH (Ward) sur la distance de corrélation des rendements bruts ----
+Coupée en 11 groupes : V de Cramér avec le secteur = 0.721 ; avec les classes de risque = 0.615 
+Coupée en 5 groupes : V de Cramér avec le secteur = 0.805 ; avec les classes de risque = 0.574 
+Rappel : V classes de risque x secteur = 0.574 
+
+Tableau groupes de corrélation (11) x secteurs :
+      
+groupe Consommation de base Consommation discrétionnaire Énergie Finance
+    1                     2                           30       0       0
+    2                     0                            0       0       1
+    3                     0                            6       0      17
+    4                     0                            0       0       0
+    5                     0                            0       0      14
+    6                     0                            0       0       0
+    7                     0                            0       0       0
+    8                     8                           11       0       8
+    9                     0                            0       0      36
+    10                    2                            0      21       0
+    11                   23                            0       0       0
+      
+groupe Immobilier Industrie Matériaux Santé Services aux collectivités
+    1           1        45        20     1                          0
+    2           0         0         0    46                          0
+    3           1         5         0     0                          0
+    4           0        12         2     0                          3
+    5           0         0         0     0                          0
+    6          28         0         0     0                          0
+    7           0         0         0     0                         27
+    8           0        14         0    10                          0
+    9           0         0         0     0                          0
+    10          0         0         3     0                          0
+    11          0         0         0     0                          0
+      
+groupe Services de communication Technologies de l'information
+    1                          8                             5
+    2                          0                             0
+    3                          6                            27
+    4                          1                            34
+    5                          0                             0
+    6                          0                             0
+    7                          0                             0
+    8                          3                             2
+    9                          0                             0
+    10                         0                             0
+    11                         0                             0
+Part des actions dans le secteur majoritaire de leur groupe : 65.2 %
