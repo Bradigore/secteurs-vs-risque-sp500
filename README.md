@@ -64,7 +64,7 @@ Le rapport justifie chaque choix de méthode (tableaux C1 à C32).
 
 Semy El Karra, ING1 Mathématiques appliquées à la finance, CY Tech. Projet personnel.
 
-Analyse en R ; réalisé avec l'assistance de Claude Code (Anthropic) pour le code et la rédaction.
+**Outils** : R (FactoMineR, quantmod), Git, Claude Code.
 
 Code sous licence MIT (voir [LICENSE](LICENSE)). Les données tirées de Wikipédia restent sous licence CC BY-SA 4.0.
 
